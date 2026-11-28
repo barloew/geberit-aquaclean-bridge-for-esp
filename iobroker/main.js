@@ -179,7 +179,12 @@ class AquaCleanBridge extends utils.Adapter {
         }
 
         await this.setState('info.connection', true, true);
-        await this.setState('info.firmware', `${info.projectName || ''} ${info.projectVersion || ''}`.trim(), true);
+        // The project name and version exist only in builds that set `esphome: project:` (the bridge's own images);
+        // an own YAML build without it is shown by its compilation time.
+        const firmware = info.projectName
+            ? `${info.projectName} ${info.projectVersion || ''}`.trim()
+            : `own build${info.compilationTime ? `, ${info.compilationTime}` : ''}`;
+        await this.setState('info.firmware', firmware, true);
         await this.setState('info.esphome', info.esphomeVersion || '', true);
         const recognised = [...bridge.entities.values()].filter(e => e.bridgeKey).length;
         this.log.info(
@@ -402,7 +407,8 @@ class AquaCleanBridge extends utils.Adapter {
         }
         if (rec.type === 'number') {
             const n = Number(value);
-            return Number.isFinite(n) ? n : null;
+            // the bridge sends floats (e.g. operating hours 12.769444465637207): two decimals are plenty
+            return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
         }
         if (rec.type === 'boolean') {
             return !!value;
