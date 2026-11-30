@@ -5,6 +5,7 @@ name: PR AI disclosure
 #     and triagers), or
 #   * an "AI-Assistance: none|assisted|generated" line in the PR description (works for everyone,
 #     including PRs from forks).
+# PRs opened by a bot (e.g. dependabot[bot]) pass automatically — bots don't fill in the disclosure.
 # See the PR template.
 #
 # The PR body and label names are passed in as environment variables (not read from
@@ -26,11 +27,17 @@ jobs:
     steps:
       - name: Require AI-assistance disclosure
         env:
+          PR_ACTOR: ${{ github.event.pull_request.user.login }}
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           python3 - <<'PY'
           import json, os, re, sys
+          # bot-opened PRs (dependabot[bot], renovate[bot], …) don't fill in a disclosure
+          actor = os.environ.get("PR_ACTOR", "")
+          if actor.endswith("[bot]"):
+              print(f"OK (bot PR by {actor}: disclosure not required)")
+              sys.exit(0)
           try:
               labels = json.loads(os.environ.get("PR_LABELS") or "[]")
           except Exception:
