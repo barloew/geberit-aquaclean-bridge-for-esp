@@ -31,13 +31,8 @@ jobs:
             fail-fast: false
             matrix:
                 node-version: [22.x, 24.x, 26.x]
-                os: [ubuntu-latest, windows-latest, macos-latest]
-                # GitHub's macOS runners are scarce: test macOS on one Node version only
-                exclude:
-                    - os: macos-latest
-                      node-version: 22.x
-                    - os: macos-latest
-                      node-version: 26.x
+                # No macOS: GitHub's macOS runners are often unavailable for hours and would hold up every release
+                os: [ubuntu-latest, windows-latest]
         steps:
             - uses: ioBroker/testing-action-adapter@v1
               with:
