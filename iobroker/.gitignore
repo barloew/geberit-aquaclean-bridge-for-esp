@@ -1,6 +1,7 @@
 node_modules/
 .dev-server/
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 *.tgz
 .DS_Store

@@ -39,7 +39,9 @@
         "@iobroker/adapter-dev": "^1.5.0",
         "@iobroker/eslint-config": "^2.3.4",
         "@iobroker/testing": "^6.3.3",
-        "@types/node": "^22.20.5"
+        "@tsconfig/node22": "^22.0.7",
+        "@types/node": "^22.20.5",
+        "typescript": "~5.9"
     },
     "main": "main.js",
     "files": [
@@ -57,6 +59,7 @@
         "test": "npm run test:js && npm run test:package",
         "lint": "eslint -c eslint.config.mjs .",
         "translate": "translate-adapter",
+        "check": "tsc --noEmit -p tsconfig.json",
         "release": "release-script"
     }
 }

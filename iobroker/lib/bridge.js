@@ -87,7 +87,10 @@ class Bridge extends EventEmitter {
         this.log = log;
         this.entities = new Map(); // "<deviceId>:<key>" -> entity
         this.byBridgeKey = new Map(); // bridge entity key (e.g. "shower_active") -> entity
+        /** @type {Record<string, any> | null} Device info of the bridge, as reported over the native API */
         this.deviceInfo = null;
+        /** @type {any} The library's Connection; its typings lack the lower-level calls used here */
+        this.conn = null;
         this.ready = false;
     }
 

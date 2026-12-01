@@ -10,7 +10,9 @@
 
 const dns = require('node:dns').promises;
 const utils = require('@iobroker/adapter-core');
-const { Discovery } = require('@2colors/esphome-native-api');
+/** mDNS search; the library exports it as a callable Proxy around a class. */
+/** @type {(opts: { timeout: number }) => Promise<Array<Record<string, any>>>} */
+const Discovery = /** @type {any} */ (require('@2colors/esphome-native-api').Discovery);
 const Bridge = require('./lib/bridge');
 const table = require('./lib/entities.json');
 
@@ -132,6 +134,7 @@ class AquaCleanBridge extends utils.Adapter {
 
     async onBridgeReady() {
         const bridge = this.bridge;
+        /** @type {Record<string, any>} */
         const info = bridge.deviceInfo || {};
         this.fwLang = this.detectFirmwareLanguage();
         const present = new Set();
@@ -220,6 +223,10 @@ class AquaCleanBridge extends utils.Adapter {
         }
     }
 
+    /**
+     * @param {string | Record<string, string> | undefined} names Name, or names per language
+     * @returns {ioBroker.StringOrTranslated} Names in all ioBroker languages
+     */
     multi(names) {
         if (!names) {
             return '';
@@ -227,6 +234,7 @@ class AquaCleanBridge extends utils.Adapter {
         if (typeof names === 'string') {
             return names;
         }
+        /** @type {any} */
         const out = {};
         for (const l of LANGS) {
             out[l] = names[l] || names.en;
@@ -270,6 +278,7 @@ class AquaCleanBridge extends utils.Adapter {
     }
 
     commonOf(rec, ent) {
+        /** @type {Record<string, any>} */
         const c = {
             name: this.multi(rec.name),
             type: rec.type,
@@ -291,7 +300,7 @@ class AquaCleanBridge extends utils.Adapter {
             c.def = false;
         }
         if (rec.options) {
-            c.states = this.statesOf(rec, ent);
+            c.states = this.statesOf(rec);
             c.min = 0;
             c.max = Math.max(0, Object.keys(c.states).length - 1);
         } else if (rec.other && rec.platform === 'select') {
@@ -401,7 +410,7 @@ class AquaCleanBridge extends utils.Adapter {
             }
             if ((this.variant.get(rec.key) || rec.options[0]) !== hit.group) {
                 this.variant.set(rec.key, hit.group);
-                this.extendObject(rec.id, { common: { states: this.statesOf(rec, ent) } });
+                this.extendObject(rec.id, { common: { states: this.statesOf(rec) } });
             }
             return hit.i;
         }
@@ -445,6 +454,7 @@ class AquaCleanBridge extends utils.Adapter {
     /** "User profile 2 (Anna)": the profile device shows its user. */
     nameProfile(dev, user) {
         const base = table.devices[dev];
+        /** @type {any} */
         const name = {};
         for (const l of LANGS) {
             name[l] = user ? `${base[l] || base.en} (${user})` : base[l] || base.en;
