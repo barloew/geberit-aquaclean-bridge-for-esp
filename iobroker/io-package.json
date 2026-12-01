@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "aquaclean-bridge",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "news": {
+            "0.1.3": {
+                "en": "Bridge firmware shown for own YAML builds too; numbers rounded to two decimals",
+                "de": "Bridge-Firmware auch bei eigenen YAML-Builds angezeigt; Zahlen auf zwei Nachkommastellen gerundet",
+                "ru": "Прошивка моста отображается и для собственных YAML-сборок; числа округляются до двух знаков",
+                "pt": "Firmware da bridge mostrado também em compilações YAML próprias; números arredondados a duas casas decimais",
+                "nl": "Bridge-firmware ook getoond bij eigen YAML-builds; getallen afgerond op twee decimalen",
+                "fr": "Firmware du bridge affiché aussi pour les builds YAML personnels ; nombres arrondis à deux décimales",
+                "it": "Firmware del bridge mostrato anche per build YAML proprie; numeri arrotondati a due decimali",
+                "es": "Firmware del bridge mostrado también en compilaciones YAML propias; números redondeados a dos decimales",
+                "pl": "Firmware bridge wyświetlany także dla własnych kompilacji YAML; liczby zaokrąglane do dwóch miejsc",
+                "uk": "Прошивка мосту показується й для власних YAML-збірок; числа округлюються до двох знаків",
+                "zh-cn": "自行编译的 YAML 固件也会显示 Bridge 固件信息；数字四舍五入到两位小数"
+            },
             "0.1.2": {
                 "en": "Requires js-controller 7.0.7 or newer",
                 "de": "Benötigt js-controller 7.0.7 oder neuer",

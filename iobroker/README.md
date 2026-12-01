@@ -440,6 +440,11 @@ and the service terms of your installer.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.3 (2026-11-28)
+
+- (barloew) The bridge firmware is shown for own YAML builds too (as "own build" with its compilation time).
+- (barloew) Numbers from the bridge are rounded to two decimals.
+
 ### 0.1.2 (2026-11-25)
 
 - (barloew) Requires js-controller 7.0.7 or newer.

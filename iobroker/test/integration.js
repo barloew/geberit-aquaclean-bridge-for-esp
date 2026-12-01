@@ -9,6 +9,9 @@ const table = require('../lib/entities.json');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 tests.integration(path.join(__dirname, '..'), {
+    // Test against the released js-controller. The default, "dev", is the nightly build of the next major
+    // version and can break the test harness (js-controller 8 beta: iobroker-data/iobroker.json missing).
+    controllerVersion: 'latest',
     defineAdditionalTests({ suite }) {
         suite('against a fake bridge', getHarness => {
             let harness;
