@@ -178,9 +178,10 @@ runs in this environment and is the right way to validate any component change b
   `iobroker/` here, then `tools/sync_iobroker.sh` copies it over; the maintainer commits and pushes there.
 - **Releasing the adapter:** raise the version in `iobroker/package.json`, `iobroker/package-lock.json` and
   `iobroker/io-package.json` (`common.version` plus a `common.news` entry in all 11 ioBroker languages), add
-  a changelog entry to `iobroker/README.md`, sync, then tag `vX.Y.Z` in the adapter repository. GitHub
-  Actions publishes to npm with trusted publishing (provenance). Don't use `npm run release` there: it would
-  change the copy, not the source.
+  a changelog entry to `iobroker/README.md`, then sync and push to the adapter repository's `main`. No tag
+  needed: when the tests pass and that version is not on npm yet, its workflow publishes to npm with trusted
+  publishing (provenance) and creates the GitHub release and the `vX.Y.Z` tag itself. Don't use
+  `npm run release` there: it would change the copy, not the source.
 - Issues and discussions about the adapter belong in this repository, not in the adapter repository: its
   issue form only links here, Discussions are off there, and Dependabot for `iobroker/` runs here
   (`.github/dependabot.yml`), not in the copy.
