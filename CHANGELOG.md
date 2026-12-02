@@ -9,6 +9,14 @@ merged/released) will let MQTT do the same. When it ships, set `sub_device_topic
 `packages/mqtt.yaml` and rebuild the web-installer firmware so MQTT installs get the device split too, with
 no ESPHome needed on the user's side.
 
+## Node-RED flow on the Flow Library — 2026-12-02
+
+- **The Node-RED flow is on the [Node-RED Flow Library](https://flows.nodered.org/flow/7e5baadba36d98c6fc8e045f7f1bd38c)**
+(category Home Automation), so Node-RED users can find it there and copy it straight into *Import*. The README links
+to it next to `nodered/`, which stays the source and always matches the current firmware. `docs/MAINTAINERS.md`
+describes how to update the library copy, and `nodered/tools/generate.py` warns when `flow.json` nears the
+library's size limit.
+
 ## v1.38.0 — 2026-11-26
 
 - **Web installer: enable physical maintenance without an own YAML build.** Physical maintenance (descaling,

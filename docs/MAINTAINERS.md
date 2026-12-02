@@ -228,6 +228,28 @@ touches vendored source.
    publishes the web installer to GitHub Pages.
 4. Verify the Pages deployment and the installer page.
 
+### 5.1 Node-RED Flow Library
+
+The Node-RED flow is also published on the [Node-RED Flow Library](https://flows.nodered.org/flow/7e5baadba36d98c6fc8e045f7f1bd38c). That copy is a
+**secret gist** on the maintainer's GitHub account (files `flow.json` and `README.md`); the library does not follow
+this repository, so update it whenever a release changes `nodered/flow.json` or `nodered/README.md`:
+
+1. Open the gist (*view on github* on the flow's library page) and replace `flow.json` and `README.md` with the files from
+   `nodered/`. Paste the files exactly as they are: the library does not check the JSON, so a broken copy would be
+   published as is.
+2. On the flow's library page (logged in with GitHub), click **refresh from github**. If the refresh fails, the
+   library removes the flow; add it again as below.
+
+Limits to know:
+
+- The library's *Add a flow* form sends at most about 100 KB, and our flow is far larger. For a new submission,
+  enter the title, the README as description, the tags and a placeholder flow
+  (`[{"id":"a1","type":"comment","name":"placeholder"}]`, then type a space in the field so the form
+  re-validates it), then put the real `flow.json` in the gist and refresh. The form shows no error when the server
+  refuses a submission; the browser console does.
+- A refresh accepts `flow.json` only below 300,000 bytes. `nodered/tools/generate.py` prints a warning when the flow
+  gets close to that limit.
+
 ---
 
 ## 6. Guardrails that keep the project from sprawling

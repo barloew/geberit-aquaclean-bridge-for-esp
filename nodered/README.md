@@ -43,7 +43,10 @@ or let a long press on the remote control's arrow key switch on the bathroom fan
 
 ## Install
 
-1. **Import.** In Node-RED: *Menu* → *Import*, paste the flow and click *Import*. A tab *AquaClean Bridge* appears.
+1. **Import.** Copy the flow (the *Copy* button on its Flow Library page, or
+   [`nodered/flow.json`](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/blob/main/nodered/flow.json) in the
+   bridge's repository, which always matches the current firmware). In Node-RED: *Menu* → *Import*, paste the flow and
+   click *Import*. A tab *AquaClean Bridge* appears.
 2. **Broker.** Double-click the node *AquaClean bridge topics*, edit the server *MQTT broker (edit me)* and enter
    your broker (the same one the bridge uses), with user and password if needed.
 3. **Settings.** Open the inject node *Settings*. The defaults fit a bridge with default settings:
@@ -169,7 +172,10 @@ separate again.
 - **"not seen on the broker yet"**: the flow learns each command topic from discovery or from the first state. Is the
   bridge online, and is discovery on (it is by default)?
 - **Several bridges:** copy the tab and give each copy its own `topicPrefix` and `contextName`.
-- **New entities after a bridge update** arrive as `unknown/…` until you import the matching version of this flow.
+- **New entities after a bridge update** arrive as `unknown/…` until you import the matching version of this flow:
+  the newest is always
+  [`nodered/flow.json`](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/blob/main/nodered/flow.json) in
+  the bridge's repository.
 
 ## Entity reference
 
