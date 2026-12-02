@@ -8,5 +8,5 @@
     "advanced": "Crear también entidades avanzadas",
     "advanced_help": "Herramientas de descubrimiento y diagnóstico para otros modelos, ocultas por defecto en el bridge",
     "cleanup": "Eliminar estados de funciones que el inodoro no ofrece",
-    "cleanup_help": "Tras un nuevo descubrimiento o el traslado a otro inodoro; el mantenimiento físico se conserva siempre"
+    "cleanup_help": "Tras un nuevo descubrimiento o el traslado a otro inodoro; el mantenimiento físico se conserva siempre, al igual que los estados con ajustes propios como el historial"
 }

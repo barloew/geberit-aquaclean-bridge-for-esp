@@ -8,5 +8,5 @@
     "advanced": "Twórz także encje zaawansowane",
     "advanced_help": "Narzędzia wykrywania i diagnostyki dla innych modeli, domyślnie ukryte na bridge",
     "cleanup": "Usuwaj stany funkcji, których toaleta nie oferuje",
-    "cleanup_help": "Po ponownym wykryciu lub przeniesieniu do innej toalety; konserwacja fizyczna jest zawsze zachowana"
+    "cleanup_help": "Po ponownym wykryciu lub przeniesieniu do innej toalety; konserwacja fizyczna jest zawsze zachowana, podobnie jak stany z własnymi ustawieniami, np. historią"
 }

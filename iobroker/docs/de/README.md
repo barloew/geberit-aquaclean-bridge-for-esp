@@ -83,7 +83,7 @@ neuer und js-controller 7.0.7 oder neuer.
 | **Port** | `6053`, der Port der Native API. Nur ändern, wenn Sie ihn in Ihrem eigenen ESPHome-YAML geändert haben. |
 | **API-Verschlüsselungsschlüssel** | Der 44-stellige Schlüssel von der `/setup`-Seite der Bridge (oder `api: encryption: key:` Ihres eigenen YAML). Wird verschlüsselt gespeichert. |
 | **Auch erweiterte Entitäten anlegen** | Standardmäßig aus. Fügt die Discovery- und Diagnosewerkzeuge für andere WC-Modelle hinzu (Rohstatus, Einstellungsscan, Arm-Offsets …), die die Bridge selbst standardmäßig ausblendet. |
-| **Datenpunkte von Funktionen entfernen, die das WC nicht bietet** | Standardmäßig an. Nach einer erneuten Funktionserkennung oder einem Umzug an ein anderes WC werden Datenpunkte gelöscht, die es nicht mehr gibt. Die physische Wartung bleibt immer erhalten. |
+| **Datenpunkte von Funktionen entfernen, die das WC nicht bietet** | Standardmäßig an. Nach einer erneuten Funktionserkennung oder einem Umzug an ein anderes WC werden Datenpunkte gelöscht, die es nicht mehr gibt. Die physische Wartung bleibt immer erhalten, ebenso jeder Datenpunkt mit eigenen Einstellungen (History, InfluxDB, SQL, ...); das Log weist dann darauf hin, dass er von Hand gelöscht werden kann. |
 
 Verbinden Sie pro Steuerung nur **einen** Native-API-Client mit der Bridge: Lassen Sie nicht gleichzeitig den
 allgemeinen ESPHome-Adapter mit derselben Bridge verbinden. Jeder Client kostet den ESP Speicher.

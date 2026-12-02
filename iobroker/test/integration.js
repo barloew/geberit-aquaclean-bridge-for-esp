@@ -28,6 +28,17 @@ tests.integration(path.join(__dirname, '..'), {
                 await harness.changeAdapterConfig('aquaclean-bridge', {
                     native: { host: '127.0.0.1', port, key: '', advanced: false, cleanup: true },
                 });
+                // Two states the fake bridge doesn't offer: one with custom settings (history), one without
+                const stale = custom => ({
+                    type: 'state',
+                    common: { name: 'stale', type: 'number', role: 'level', read: true, write: true, custom },
+                    native: {},
+                });
+                await harness.objects.setObjectAsync(
+                    `${NS}.profile_3.settings.spray_intensity`,
+                    stale({ 'history.0': { enabled: true } }),
+                );
+                await harness.objects.setObjectAsync(`${NS}.profile_5.settings.spray_intensity`, stale(undefined));
                 await harness.startAdapterAndWait();
                 for (let i = 0; i < 40; i++) {
                     const s = await get('info.connection');
@@ -139,6 +150,19 @@ tests.integration(path.join(__dirname, '..'), {
                 const s = await get('session.remote_button');
                 assert.strictEqual(s.val, 'shower_long');
                 assert.strictEqual(s.ack, true);
+            });
+
+            it('removes states the bridge no longer offers, but keeps those with custom settings', async () => {
+                const kept = await harness.objects.getObjectAsync(`${NS}.profile_3.settings.spray_intensity`);
+                assert.ok(kept, 'state with custom settings was deleted');
+                assert.ok(kept.common.custom['history.0']);
+                const removed = await harness.objects.getObjectAsync(`${NS}.profile_5.settings.spray_intensity`);
+                assert.strictEqual(removed, null);
+            });
+
+            it('uses indicator.reachable for the connection states of devices', async () => {
+                const obj = await harness.objects.getObjectAsync(`${NS}.bridge.connected`);
+                assert.strictEqual(obj.common.role, 'indicator.reachable');
             });
 
             it('shows the real value again when the bridge refuses a command', async function () {

@@ -217,6 +217,15 @@ class AquaCleanBridge extends utils.Adapter {
                 continue;
             }
             if (known.has(id) || id.startsWith('bridge.other.')) {
+                // A state with custom settings (history, InfluxDB, SQL, ...) is kept: deleting it would lose them
+                const custom = obj.common && obj.common.custom;
+                if (custom && Object.keys(custom).length > 0) {
+                    this.log.warn(
+                        `Keeping ${id}: the bridge no longer offers it, but it has custom settings (e.g. history). ` +
+                            'Delete it yourself if you no longer need it.',
+                    );
+                    continue;
+                }
                 this.log.debug(`removing ${id}: not offered by the bridge`);
                 await this.delObjectAsync(id);
             }

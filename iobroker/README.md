@@ -86,7 +86,7 @@ and js-controller 7.0.7 or newer.
 | **Port** | `6053`, the native API port. Only change it if you changed it in your own ESPHome YAML. |
 | **API encryption key** | The 44-character key from the bridge's `/setup` page (or the `api: encryption: key:` of your own YAML). Stored encrypted. |
 | **Also create advanced entities** | Off by default. Adds the discovery and diagnostic tools for other toilet models (raw status, settings scan, arm offsets …), which the bridge itself hides by default. |
-| **Remove states of functions the toilet doesn't offer** | On by default. After a rediscovery or a move to another toilet, states that no longer exist are deleted. Physical maintenance is always kept. |
+| **Remove states of functions the toilet doesn't offer** | On by default. After a rediscovery or a move to another toilet, states that no longer exist are deleted. Physical maintenance is always kept, and so is any state with custom settings (history, InfluxDB, SQL, ...): the log then says it can be deleted by hand. |
 
 Connect **one** native API client per controller to the bridge: don't let the generic ESPHome adapter connect to
 the same bridge at the same time. Every client costs the ESP memory.
@@ -440,6 +440,11 @@ and the service terms of your installer.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.4 (2026-12-02)
+
+- (barloew) Cleanup keeps states that have custom settings (history, InfluxDB, SQL, ...) and logs a warning instead of deleting them.
+- (barloew) The connection states of the toilet, the Geberit Home app and the remote control use role `indicator.reachable` (was `indicator.connected`, which is for instances only).
+
 ### 0.1.3 (2026-11-28)
 
 - (barloew) The bridge firmware is shown for own YAML builds too (as "own build" with its compilation time).

@@ -115,7 +115,7 @@ def role_and_type(e, platform: str) -> tuple[str, str, bool, bool]:
     d, k = e.domain, e.key
     dc = e.defaults.get("device_class")
     if platform == "binary_sensor":
-        role = {"connectivity": "indicator.connected", "problem": "indicator.alarm",
+        role = {"connectivity": "indicator.reachable", "problem": "indicator.alarm",
                 "running": "indicator.working"}.get(dc, "sensor")
         if k == "toilet_problem":
             role = "indicator.error"

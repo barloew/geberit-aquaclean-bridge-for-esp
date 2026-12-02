@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "aquaclean-bridge",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "news": {
+            "0.1.4": {
+                "en": "States with custom settings (e.g. history) are no longer removed; connection states of the toilet, app and remote use role indicator.reachable",
+                "de": "Datenpunkte mit eigenen Einstellungen (z. B. History) werden nicht mehr entfernt; Verbindungszustände von WC, App und Fernbedienung nutzen die Rolle indicator.reachable",
+                "ru": "Состояния с собственными настройками (например, историей) больше не удаляются; состояния связи унитаза, приложения и пульта используют роль indicator.reachable",
+                "pt": "Estados com definições próprias (p. ex. histórico) deixam de ser removidos; os estados de ligação da sanita, app e comando usam a função indicator.reachable",
+                "nl": "States met eigen instellingen (bijv. historie) worden niet meer verwijderd; verbindingsstates van toilet, app en afstandsbediening gebruiken de rol indicator.reachable",
+                "fr": "Les états avec des paramètres personnalisés (p. ex. historique) ne sont plus supprimés ; les états de connexion des toilettes, de l'app et de la télécommande utilisent le rôle indicator.reachable",
+                "it": "Gli stati con impostazioni personalizzate (ad es. cronologia) non vengono più rimossi; gli stati di connessione di WC, app e telecomando usano il ruolo indicator.reachable",
+                "es": "Los estados con ajustes propios (p. ej. historial) ya no se eliminan; los estados de conexión del inodoro, la app y el mando usan el rol indicator.reachable",
+                "pl": "Stany z własnymi ustawieniami (np. historią) nie są już usuwane; stany połączenia toalety, aplikacji i pilota używają roli indicator.reachable",
+                "uk": "Стани з власними налаштуваннями (наприклад, історією) більше не видаляються; стани з’єднання унітаза, застосунку й пульта використовують роль indicator.reachable",
+                "zh-cn": "带有自定义设置（如历史记录）的状态不再被删除；马桶、App 和遥控器的连接状态使用角色 indicator.reachable"
+            },
             "0.1.3": {
                 "en": "Bridge firmware shown for own YAML builds too; numbers rounded to two decimals",
                 "de": "Bridge-Firmware auch bei eigenen YAML-Builds angezeigt; Zahlen auf zwei Nachkommastellen gerundet",

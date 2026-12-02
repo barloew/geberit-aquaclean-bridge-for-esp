@@ -8,5 +8,5 @@
     "advanced": "Ook geavanceerde entiteiten aanmaken",
     "advanced_help": "Discovery- en diagnosehulpmiddelen voor andere modellen, standaard verborgen op de bridge",
     "cleanup": "Datapunten verwijderen van functies die het toilet niet heeft",
-    "cleanup_help": "Na een nieuwe functieherkenning of verhuizing naar een ander toilet; Fysiek onderhoud blijft altijd staan"
+    "cleanup_help": "Na een nieuwe functieherkenning of verhuizing naar een ander toilet; Fysiek onderhoud blijft altijd staan, net als states met eigen instellingen zoals historie"
 }

@@ -8,5 +8,5 @@
     "advanced": "Criar também entidades avançadas",
     "advanced_help": "Ferramentas de descoberta e diagnóstico para outros modelos, ocultas por defeito na bridge",
     "cleanup": "Remover estados de funções que a sanita não oferece",
-    "cleanup_help": "Após uma nova deteção ou mudança para outra sanita; a manutenção física é sempre mantida"
+    "cleanup_help": "Após uma nova deteção ou mudança para outra sanita; a manutenção física é sempre mantida, tal como os estados com definições próprias, como o histórico"
 }

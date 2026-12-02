@@ -8,5 +8,5 @@
     "advanced": "Also create advanced entities",
     "advanced_help": "Discovery and diagnostic tools for other models, hidden by default on the bridge",
     "cleanup": "Remove states of functions the toilet doesn't offer",
-    "cleanup_help": "After a rediscovery or a move to another toilet; Physical maintenance is always kept"
+    "cleanup_help": "After a rediscovery or a move to another toilet; Physical maintenance is always kept, as are states with custom settings such as history"
 }

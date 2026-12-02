@@ -8,5 +8,5 @@
     "advanced": "Auch erweiterte Entitäten anlegen",
     "advanced_help": "Discovery- und Diagnosewerkzeuge für andere Modelle, auf der Bridge standardmäßig ausgeblendet",
     "cleanup": "Datenpunkte von Funktionen entfernen, die das WC nicht bietet",
-    "cleanup_help": "Nach einer erneuten Funktionserkennung oder einem Umzug an ein anderes WC; Physische Wartung bleibt immer erhalten"
+    "cleanup_help": "Nach einer erneuten Funktionserkennung oder einem Umzug an ein anderes WC; Physische Wartung bleibt immer erhalten, ebenso Datenpunkte mit eigenen Einstellungen wie History"
 }
