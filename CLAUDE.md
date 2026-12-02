@@ -172,7 +172,12 @@ runs in this environment and is the right way to validate any component change b
   protocol internals.
 - `nodered/flow.json` and the entity reference in `nodered/README.md` are generated: change `nodered/src/*.js`,
   `nodered/tools/ui_strings.py` or the generator, never the output. The README is also the flow's description on
-  flows.nodered.org (category Home Automation).
+  flows.nodered.org (category Home Automation): https://flows.nodered.org/flow/7e5baadba36d98c6fc8e045f7f1bd38c.
+- **The Flow Library copy is a manual snapshot** (a secret gist on the maintainer's GitHub account), not linked to
+  this repo: after a change to `nodered/flow.json` or `nodered/README.md`, update the gist and press *refresh from
+  github* on the flow's library page (see `docs/MAINTAINERS.md` §5.1). Its submit form only takes about 100 KB, so a
+  new submission goes in as a placeholder flow and the real files via the gist; a refresh accepts `flow.json` only
+  below 300,000 bytes (`nodered/tools/generate.py` warns when it gets close).
 - **`iobroker/` is the source of the ioBroker adapter.** ioBroker requires it in its own repository,
   `barloew/ioBroker.aquaclean-bridge`, which is a copy: never edit that repository directly. Change
   `iobroker/` here, then `tools/sync_iobroker.sh` copies it over; the maintainer commits and pushes there.

@@ -584,6 +584,10 @@ def write_docs(g, std, recs, rep) -> None:
     path.write_text(new, encoding="utf-8")
 
 
+# flows.nodered.org refreshes a flow from its gist only while flow.json is below this size
+FLOW_LIBRARY_LIMIT = 300_000
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-docs", action="store_true")
@@ -591,7 +595,12 @@ def main() -> None:
     g = load_component()
     std, recs, rep, tables, ui_langs = build(g)
     nodes = build_flow(tables)
-    (NR / "flow.json").write_text(json.dumps(nodes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    flow_text = json.dumps(nodes, ensure_ascii=False, indent=1) + "\n"
+    (NR / "flow.json").write_text(flow_text, encoding="utf-8")
+    flow_bytes = len(flow_text.encode("utf-8"))
+    if flow_bytes >= FLOW_LIBRARY_LIMIT * 0.9:
+        print(f"WARNING: flow.json is {flow_bytes:,} bytes; the Node-RED Flow Library refreshes a flow only below "
+              f"{FLOW_LIBRARY_LIMIT:,} bytes (docs/MAINTAINERS.md, section 5.1)", file=sys.stderr)
     if not args.no_docs:
         write_docs(g, std, recs, rep)
     profiles = sum(1 for r in recs.values() if r.get("g") == "profile")
