@@ -94,9 +94,9 @@ allgemeinen ESPHome-Adapter mit derselben Bridge verbinden. Jeder Client kostet 
 aquaclean-bridge.0
 ├── info                 Verbindung, Bridge-Firmware, ESPHome-Version
 ├── bridge               die Bridge selbst (der ESP): Verbindung zum WC, Kopplung, Erkennungsschwelle,
-│   ├── settings         Zustand, Speicher, Apple Home
+│   ├── settings         Zustand, Speicher, Apple Home, Zeitzone
 │   ├── info
-│   └── other            Entitäten, die der Adapter nicht kennt (z. B. Neustart, Zeitzone)
+│   └── other            Entitäten, die der Adapter nicht kennt (z. B. Neustart)
 ├── toilet               AquaClean WC: Orientierungslicht, Deckel, Spülung, Entkalkung, Störung, Zähler
 │   ├── settings         Grundeinstellungen, Licht, Deckel, Wasserhärte …
 │   ├── info             Modell, Artikel- und Seriennummer, Firmware, Signal …

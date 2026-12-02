@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "aquaclean-bridge",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "news": {
+            "0.1.5": {
+                "en": "The bridge time zone gets a fixed state bridge.settings.timezone with names in all languages, instead of an id in the firmware language",
+                "de": "Die Zeitzone der Bridge erhält einen festen Datenpunkt bridge.settings.timezone mit Namen in allen Sprachen statt einer ID in der Firmware-Sprache",
+                "ru": "Часовой пояс моста получает постоянное состояние bridge.settings.timezone с названиями на всех языках вместо ID на языке прошивки",
+                "pt": "O fuso horário da bridge passa a ter o estado fixo bridge.settings.timezone com nomes em todas as línguas, em vez de um ID na língua do firmware",
+                "nl": "De tijdzone van de bridge krijgt een vaste state bridge.settings.timezone met namen in alle talen, in plaats van een ID in de firmwaretaal",
+                "fr": "Le fuseau horaire du bridge obtient un état fixe bridge.settings.timezone avec des noms dans toutes les langues, au lieu d'un ID dans la langue du firmware",
+                "it": "Il fuso orario del bridge ottiene uno stato fisso bridge.settings.timezone con nomi in tutte le lingue, invece di un ID nella lingua del firmware",
+                "es": "La zona horaria del bridge obtiene un estado fijo bridge.settings.timezone con nombres en todos los idiomas, en lugar de un ID en el idioma del firmware",
+                "pl": "Strefa czasowa bridge otrzymuje stały stan bridge.settings.timezone z nazwami we wszystkich językach zamiast ID w języku firmware",
+                "uk": "Часовий пояс мосту отримує сталий стан bridge.settings.timezone з назвами всіма мовами замість ID мовою прошивки",
+                "zh-cn": "Bridge 的时区改为固定状态 bridge.settings.timezone，并提供所有语言的名称，不再使用固件语言的 ID"
+            },
             "0.1.4": {
                 "en": "States with custom settings (e.g. history) are no longer removed; connection states of the toilet, app and remote use role indicator.reachable",
                 "de": "Datenpunkte mit eigenen Einstellungen (z. B. History) werden nicht mehr entfernt; Verbindungszustände von WC, App und Fernbedienung nutzen die Rolle indicator.reachable",

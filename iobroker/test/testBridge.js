@@ -41,7 +41,7 @@ describe('native API link (against a fake bridge)', function () {
             bridge.byBridgeKey.get('profile_1_spray_intensity').deviceId,
         );
         const other = [...bridge.entities.values()].filter(e => !e.bridgeKey).map(e => e.name);
-        assert.deepStrictEqual(other, ['Restart']);
+        assert.deepStrictEqual(other, ['Restart', 'Tijdzone']);
     });
 
     it('receives states of every kind', () => {

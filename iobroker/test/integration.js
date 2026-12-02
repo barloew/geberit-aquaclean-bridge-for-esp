@@ -160,6 +160,20 @@ tests.integration(path.join(__dirname, '..'), {
                 assert.strictEqual(removed, null);
             });
 
+            it('gives the time zone select a fixed id, whatever its name in the firmware language', async () => {
+                const obj = await harness.objects.getObjectAsync(`${NS}.bridge.settings.timezone`);
+                assert.ok(obj, 'bridge.settings.timezone missing');
+                assert.strictEqual(obj.common.name.de, 'Zeitzone');
+                assert.strictEqual(obj.common.states['Europe/Berlin'], 'Europe/Berlin');
+                assert.strictEqual(await harness.objects.getObjectAsync(`${NS}.bridge.other.tijdzone`), null);
+                assert.strictEqual((await get('bridge.settings.timezone')).val, 'Europe/Amsterdam');
+                await set('bridge.settings.timezone', 'Europe/Berlin');
+                await wait(800);
+                const s = await get('bridge.settings.timezone');
+                assert.strictEqual(s.val, 'Europe/Berlin');
+                assert.strictEqual(s.ack, true);
+            });
+
             it('uses indicator.reachable for the connection states of devices', async () => {
                 const obj = await harness.objects.getObjectAsync(`${NS}.bridge.connected`);
                 assert.strictEqual(obj.common.role, 'indicator.reachable');

@@ -20,6 +20,30 @@ const LANGS = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-c
 const BRIDGE_LANG = { 'zh-cn': 'zh' };
 const REC = new Map(table.entities.map(r => [r.key, r]));
 const PROJECT = 'geberit.aquaclean';
+// The bridge's time zone select: a fixed id and names in every ioBroker language
+const TIMEZONE = {
+    key: null,
+    id: 'bridge.settings.timezone',
+    device: 'bridge',
+    channel: 'settings',
+    role: 'text',
+    type: 'string',
+    read: true,
+    write: true,
+    name: {
+        en: 'Time zone',
+        de: 'Zeitzone',
+        ru: 'Часовой пояс',
+        pt: 'Fuso horário',
+        nl: 'Tijdzone',
+        fr: 'Fuseau horaire',
+        it: 'Fuso orario',
+        es: 'Zona horaria',
+        pl: 'Strefa czasowa',
+        uk: 'Часовий пояс',
+        'zh-cn': '时区',
+    },
+};
 const ACK_TIMEOUT = 8000; // a command the bridge did not carry out: show the real value again after this
 
 const slug = s =>
@@ -251,8 +275,28 @@ class AquaCleanBridge extends utils.Adapter {
         return out;
     }
 
-    /** State definition for an entity the adapter doesn't know (e.g. the restart button or the time zone). */
+    /**
+     * The bridge's time zone select (from its timezone package): its name is in the firmware language, so it gets a
+     * fixed id instead of one derived from that name. Recognized by its option list: UTC plus IANA zone names.
+     *
+     * @param {Record<string, any>} ent Entity from the bridge
+     * @returns {boolean} Whether it is the time zone select
+     */
+    isTimezone(ent) {
+        const list = (ent.cfg && ent.cfg.optionsList) || [];
+        return (
+            ent.platform === 'select' &&
+            list.includes('UTC') &&
+            list.length > 1 &&
+            list.every(o => o === 'UTC' || /^[A-Z][A-Za-z]+\/[A-Za-z_]+$/.test(o))
+        );
+    }
+
+    /** State definition for an entity the adapter doesn't know (e.g. the restart button). */
     otherRecord(ent) {
+        if (this.isTimezone(ent) && !this.byId.has(TIMEZONE.id)) {
+            return { ...TIMEZONE, platform: 'select', other: true };
+        }
         const generic = {
             binary_sensor: ['indicator', 'boolean', true, false],
             sensor: ['value', 'number', true, false],

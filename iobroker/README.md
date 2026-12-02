@@ -97,9 +97,9 @@ the same bridge at the same time. Every client costs the ESP memory.
 aquaclean-bridge.0
 ├── info                 connection, bridge firmware, ESPHome version
 ├── bridge               the bridge itself (the ESP): connection to the toilet, pairing, recognition threshold,
-│   ├── settings         health, memory, Apple Home
+│   ├── settings         health, memory, Apple Home, time zone
 │   ├── info
-│   └── other            entities the adapter doesn't know (e.g. Restart, time zone)
+│   └── other            entities the adapter doesn't know (e.g. Restart)
 ├── toilet               AquaClean Toilet: orientation light, lid, flush, descaling, fault, counters
 │   ├── settings         default settings, light, lid, water hardness …
 │   ├── info             model, article and serial number, firmware, signal …
@@ -440,6 +440,10 @@ and the service terms of your installer.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.5 (2026-12-02)
+
+- (barloew) The bridge's time zone select gets the fixed state `bridge.settings.timezone` with names in all languages. Its name comes in the firmware language, so it used to end up as e.g. `bridge.other.tijdzone`; that old state is removed.
+
 ### 0.1.4 (2026-12-02)
 
 - (barloew) Cleanup keeps states that have custom settings (history, InfluxDB, SQL, ...) and logs a warning instead of deleting them.

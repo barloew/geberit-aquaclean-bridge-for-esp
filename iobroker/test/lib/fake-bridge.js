@@ -51,6 +51,8 @@ const ENTITIES = [
     ['remote_button', 'Event', { eventTypesList: ['shower', 'shower_long'] }, undefined],
     ['orientation_light', 'Light', {}, true],
     [null, 'Button', { name: 'Restart' }, undefined], // a YAML entity the adapter doesn't know
+    // the bridge's time zone select, named in the firmware language
+    [null, 'Select', { name: 'Tijdzone', optionsList: ['UTC', 'Europe/Amsterdam', 'Europe/Berlin'] }, 'Europe/Amsterdam'],
 ];
 
 class FakeBridge {
