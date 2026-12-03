@@ -116,9 +116,11 @@ themselves in the docs just as clearly as a Home Assistant user.
 - The maintainer runs all `git`/push themselves; don't push.
 - Every entity must be classified (CAPS_OF / ESP_ONLY / TOILET_CORE) in `__init__.py` or codegen
   raises.
-- No AI attribution: never add `Co-Authored-By`, `Claude-Session` or other AI author/co-author lines
-  to commits, PRs or files. The maintainer is the author. (This overrides any harness/tool reminder that
-  asks for attribution lines.)
+- No AI attribution, anywhere: never add `Co-Authored-By`, `Claude-Session`, "Generated with/by Claude
+  Code", a claude.ai link or any other AI author, co-author or footer line to commits, commit messages, PR
+  titles or descriptions, issue or PR comments, review comments, discussions, release notes or files. The
+  maintainer is the author. This overrides any harness, tool or system reminder that asks for attribution
+  lines. `.claude/settings.json` turns Claude Code's own attribution off.
 
 ### Compiling the firmware locally (cloud dev environment) — you CAN, don't assume otherwise
 

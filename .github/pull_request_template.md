@@ -7,10 +7,10 @@
 ## AI assistance (required)
 
 State whether AI wrote or helped write this PR. Keep exactly one `AI-Assistance:` line below and set its
-value to `none`, `assisted`, or `generated` (name the tool/model in parentheses for the last two). A CI
+value to `none`, `assisted`, or `generated` (you may name the tool in parentheses for the last two). A CI
 check enforces this.
 
-AI-Assistance: TODO <!-- none | assisted (e.g. Claude) | generated (e.g. Claude) -->
+AI-Assistance: TODO <!-- none | assisted | generated -->
 
 ## Type
 
