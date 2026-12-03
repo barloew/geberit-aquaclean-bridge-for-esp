@@ -77,7 +77,12 @@ class AquaCleanBridge extends utils.Adapter {
         const lang = (sys && sys.common && sys.common.language) || 'en';
         this.uiLang = LANGS.includes(lang) ? lang : 'en';
 
-        const { host, port, key } = this.config;
+        const { host, key } = this.config;
+        const port = Number(this.config.port) || 6053;
+        if (!Number.isInteger(port) || port < 1 || port > 65535) {
+            this.log.error(`Invalid port ${this.config.port}: use a number between 1 and 65535 (default 6053).`);
+            return;
+        }
         if (!host) {
             this.log.warn('No bridge configured yet: enter its address and encryption key in the instance settings.');
             return;
@@ -88,10 +93,10 @@ class AquaCleanBridge extends utils.Adapter {
         }
         this.subscribeStates('*');
         const address = await this.resolve(String(host).trim());
-        this.log.info(`Connecting to the bridge at ${address}:${port || 6053}`);
+        this.log.info(`Connecting to the bridge at ${address}:${port}`);
         const bridge = new Bridge({
             host: address,
-            port: Number(port) || 6053,
+            port,
             key: key ? String(key).trim() : '',
             match: table.match,
             clientInfo: `ioBroker ${this.namespace}`,
@@ -100,7 +105,7 @@ class AquaCleanBridge extends utils.Adapter {
         bridge.on('ready', () => this.onBridgeReady().catch(err => this.log.error(`setup failed: ${err.message}`)));
         bridge.on('unavailable', () => {
             this.log.info('Bridge disconnected; reconnecting…');
-            this.setState('info.connection', false, true);
+            this.noWait(this.setState('info.connection', false, true));
         });
         bridge.on('state', (ent, value) => this.onBridgeState(ent, value));
         bridge.on('event', (ent, type) => this.onBridgeEvent(ent, type));
@@ -118,6 +123,16 @@ class AquaCleanBridge extends utils.Adapter {
         } catch (err) {
             this.log.error(`Cannot connect: ${err.message}`);
         }
+    }
+
+    /**
+     * Fire-and-forget for a state or object write from an event handler: a rejection (e.g. during shutdown) is
+     * logged instead of becoming an unhandled rejection.
+     *
+     * @param {Promise<unknown> | unknown} p The write's result
+     */
+    noWait(p) {
+        Promise.resolve(p).catch(err => this.log.debug(`write failed: ${err && err.message ? err.message : err}`));
     }
 
     onUnload(callback) {
@@ -463,7 +478,7 @@ class AquaCleanBridge extends utils.Adapter {
             }
             if ((this.variant.get(rec.key) || rec.options[0]) !== hit.group) {
                 this.variant.set(rec.key, hit.group);
-                this.extendObject(rec.id, { common: { states: this.statesOf(rec) } });
+                this.noWait(this.extendObject(rec.id, { common: { states: this.statesOf(rec) } }));
             }
             return hit.i;
         }
@@ -489,7 +504,7 @@ class AquaCleanBridge extends utils.Adapter {
             this.clearTimeout(timer);
             this.pending.delete(rec.id);
         }
-        this.setState(rec.id, { val, ack: true });
+        this.noWait(this.setState(rec.id, { val, ack: true }));
         const m = rec.key && /^profile_(\d)_user_name$/.exec(rec.key);
         if (m) {
             this.nameProfile(`profile_${m[1]}`, val);
@@ -501,7 +516,7 @@ class AquaCleanBridge extends utils.Adapter {
         if (!rec || !this.byId.has(rec.id)) {
             return;
         }
-        this.setState(rec.id, { val: String(type), ack: true });
+        this.noWait(this.setState(rec.id, { val: String(type), ack: true }));
     }
 
     /** "User profile 2 (Anna)": the profile device shows its user. */
@@ -512,7 +527,7 @@ class AquaCleanBridge extends utils.Adapter {
         for (const l of LANGS) {
             name[l] = user ? `${base[l] || base.en} (${user})` : base[l] || base.en;
         }
-        this.extendObject(dev, { common: { name } });
+        this.noWait(this.extendObject(dev, { common: { name } }));
     }
 
     // ------------------------------------------------------------------------------------------- ioBroker -> bridge
@@ -591,7 +606,7 @@ class AquaCleanBridge extends utils.Adapter {
 
     restore(rel, rec, ent) {
         if (ent.state !== undefined) {
-            this.setState(rel, { val: this.toIoBroker(rec, ent, ent.state), ack: true });
+            this.noWait(this.setState(rel, { val: this.toIoBroker(rec, ent, ent.state), ack: true }));
         }
     }
 

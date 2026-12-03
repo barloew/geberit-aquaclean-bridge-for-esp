@@ -4,17 +4,17 @@
         "version": "0.1.6",
         "news": {
             "0.1.6": {
-                "en": "Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the tests run on macOS again",
-                "de": "Release-Workflow wieder nach ioBroker-Standard: Releases werden durch einen Versions-Tag ausgelöst, und die Tests laufen wieder auch unter macOS",
-                "ru": "Рабочий процесс релиза снова соответствует стандарту ioBroker: релизы запускаются тегом версии, тесты снова выполняются и на macOS",
-                "pt": "Fluxo de lançamento de volta ao padrão ioBroker: os lançamentos são acionados por uma tag de versão e os testes voltam a correr também no macOS",
-                "nl": "Release-workflow weer volgens de ioBroker-standaard: releases starten via een versietag en de tests draaien weer ook op macOS",
-                "fr": "Workflow de publication revenu au standard ioBroker : les publications sont déclenchées par un tag de version et les tests tournent à nouveau aussi sous macOS",
-                "it": "Workflow di rilascio di nuovo secondo lo standard ioBroker: i rilasci partono da un tag di versione e i test girano di nuovo anche su macOS",
-                "es": "Flujo de publicación de nuevo según el estándar de ioBroker: las publicaciones se lanzan con una etiqueta de versión y las pruebas vuelven a ejecutarse también en macOS",
-                "pl": "Workflow wydań znów zgodny ze standardem ioBroker: wydania uruchamia tag wersji, a testy znów działają także na macOS",
-                "uk": "Робочий процес релізу знову за стандартом ioBroker: релізи запускаються тегом версії, а тести знову виконуються й на macOS",
-                "zh-cn": "发布工作流恢复为 ioBroker 标准：由版本标签触发发布，测试也重新在 macOS 上运行"
+                "en": "Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the tests run on macOS again; the port setting is validated; failed state writes during shutdown are logged instead of causing unhandled rejections; German documentation moved to doc/de",
+                "de": "Release-Workflow wieder nach ioBroker-Standard: Releases werden durch einen Versions-Tag ausgelöst, und die Tests laufen wieder auch unter macOS; die Port-Einstellung wird geprüft; fehlgeschlagene Schreibvorgänge beim Beenden werden protokolliert statt unbehandelte Ablehnungen auszulösen; deutsche Dokumentation nach doc/de verschoben",
+                "ru": "Рабочий процесс релиза снова соответствует стандарту ioBroker: релизы запускаются тегом версии, тесты снова выполняются и на macOS; настройка порта проверяется; неудачная запись состояний при остановке записывается в журнал вместо необработанного отклонения; немецкая документация перенесена в doc/de",
+                "pt": "Fluxo de lançamento de volta ao padrão ioBroker: os lançamentos são acionados por uma tag de versão e os testes voltam a correr também no macOS; a definição da porta é validada; escritas de estado falhadas ao encerrar são registadas em vez de causar rejeições não tratadas; documentação alemã movida para doc/de",
+                "nl": "Release-workflow weer volgens de ioBroker-standaard: releases starten via een versietag en de tests draaien weer ook op macOS; de poortinstelling wordt gecontroleerd; mislukte state-writes bij het afsluiten worden gelogd in plaats van onafgehandelde rejections te veroorzaken; Duitse documentatie verplaatst naar doc/de",
+                "fr": "Workflow de publication revenu au standard ioBroker : les publications sont déclenchées par un tag de version et les tests tournent à nouveau aussi sous macOS; le paramètre de port est vérifié ; les écritures d'état échouées à l'arrêt sont journalisées au lieu de provoquer des rejets non gérés ; documentation allemande déplacée vers doc/de",
+                "it": "Workflow di rilascio di nuovo secondo lo standard ioBroker: i rilasci partono da un tag di versione e i test girano di nuovo anche su macOS; l'impostazione della porta viene verificata; le scritture di stato fallite in chiusura vengono registrate invece di causare rifiuti non gestiti; documentazione tedesca spostata in doc/de",
+                "es": "Flujo de publicación de nuevo según el estándar de ioBroker: las publicaciones se lanzan con una etiqueta de versión y las pruebas vuelven a ejecutarse también en macOS; se valida el ajuste del puerto; las escrituras de estado fallidas al cerrar se registran en lugar de provocar rechazos no gestionados; documentación alemana movida a doc/de",
+                "pl": "Workflow wydań znów zgodny ze standardem ioBroker: wydania uruchamia tag wersji, a testy znów działają także na macOS; ustawienie portu jest sprawdzane; nieudane zapisy stanów podczas zamykania są logowane zamiast powodować nieobsłużone odrzucenia; niemiecka dokumentacja przeniesiona do doc/de",
+                "uk": "Робочий процес релізу знову за стандартом ioBroker: релізи запускаються тегом версії, а тести знову виконуються й на macOS; налаштування порту перевіряється; невдалі записи станів під час зупинки журналюються замість необроблених відхилень; німецьку документацію перенесено до doc/de",
+                "zh-cn": "发布工作流恢复为 ioBroker 标准：由版本标签触发发布，测试也重新在 macOS 上运行；端口设置会被校验；关闭时写入状态失败会记录日志，不再产生未处理的拒绝；德语文档移至 doc/de"
             },
             "0.1.5": {
                 "en": "The bridge time zone gets a fixed state bridge.settings.timezone with names in all languages, instead of an id in the firmware language",
@@ -146,7 +146,7 @@
                 "README.md"
             ],
             "de": [
-                "docs/de/README.md"
+                "doc/de/README.md"
             ]
         },
         "loglevel": "info",

@@ -9,7 +9,7 @@
 
 **Tests:** ![Test and Release](https://github.com/barloew/ioBroker.aquaclean-bridge/workflows/Test%20and%20Release/badge.svg)
 
-[Deutsche Anleitung](docs/de/README.md)
+[Deutsche Anleitung](doc/de/README.md)
 
 ## AquaClean Bridge adapter for ioBroker
 
@@ -443,6 +443,8 @@ and the service terms of your installer.
 ### 0.1.6 (2026-12-03)
 
 - (barloew) Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the adapter tests run on macOS again.
+- (barloew) The port setting is validated in code; state writes from event handlers that fail (e.g. during shutdown) are logged instead of becoming unhandled rejections.
+- (barloew) The German documentation moved from `docs/de` to `doc/de`, as the ioBroker documentation guidelines require.
 
 ### 0.1.5 (2026-12-02)
 

@@ -11,7 +11,7 @@ Reads components/geberit_aquaclean/__init__.py (ENTITIES) and lang/*.yaml, write
                            languages, option texts, and the name table to recognise every entity in all
                            bridge languages
   README.md                the entity reference between <!-- entities:begin --> and <!-- entities:end -->
-  docs/de/README.md        the same in German
+  doc/de/README.md        the same in German
 
 Only names, kinds, units and value ranges are exported: nothing about the toilet protocol.
 """
@@ -198,7 +198,7 @@ DOC = {
         "type": {"boolean": "boolean", "number": "number", "string": "string"},
     },
     "de": {
-        "file": "docs/de/README.md",
+        "file": "doc/de/README.md",
         "cols": ("Datenpunkt", "Name", "Typ", "Zugriff", "Werte", "Funktion"),
         "rw": {(True, True): "lesen/schreiben", (True, False): "lesen", (False, True): "schreiben (Taster)"},
         "wo": "schreiben",
