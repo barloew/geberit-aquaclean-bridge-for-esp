@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "aquaclean-bridge",
-        "version": "0.1.5",
+        "version": "0.1.6",
         "news": {
+            "0.1.6": {
+                "en": "Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the tests run on macOS again",
+                "de": "Release-Workflow wieder nach ioBroker-Standard: Releases werden durch einen Versions-Tag ausgelöst, und die Tests laufen wieder auch unter macOS",
+                "ru": "Рабочий процесс релиза снова соответствует стандарту ioBroker: релизы запускаются тегом версии, тесты снова выполняются и на macOS",
+                "pt": "Fluxo de lançamento de volta ao padrão ioBroker: os lançamentos são acionados por uma tag de versão e os testes voltam a correr também no macOS",
+                "nl": "Release-workflow weer volgens de ioBroker-standaard: releases starten via een versietag en de tests draaien weer ook op macOS",
+                "fr": "Workflow de publication revenu au standard ioBroker : les publications sont déclenchées par un tag de version et les tests tournent à nouveau aussi sous macOS",
+                "it": "Workflow di rilascio di nuovo secondo lo standard ioBroker: i rilasci partono da un tag di versione e i test girano di nuovo anche su macOS",
+                "es": "Flujo de publicación de nuevo según el estándar de ioBroker: las publicaciones se lanzan con una etiqueta de versión y las pruebas vuelven a ejecutarse también en macOS",
+                "pl": "Workflow wydań znów zgodny ze standardem ioBroker: wydania uruchamia tag wersji, a testy znów działają także na macOS",
+                "uk": "Робочий процес релізу знову за стандартом ioBroker: релізи запускаються тегом версії, а тести знову виконуються й на macOS",
+                "zh-cn": "发布工作流恢复为 ioBroker 标准：由版本标签触发发布，测试也重新在 macOS 上运行"
+            },
             "0.1.5": {
                 "en": "The bridge time zone gets a fixed state bridge.settings.timezone with names in all languages, instead of an id in the firmware language",
                 "de": "Die Zeitzone der Bridge erhält einen festen Datenpunkt bridge.settings.timezone mit Namen in allen Sprachen statt einer ID in der Firmware-Sprache",

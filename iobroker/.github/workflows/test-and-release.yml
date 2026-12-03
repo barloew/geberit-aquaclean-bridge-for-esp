@@ -11,8 +11,7 @@ on:
 
 concurrency:
     group: ${{ github.ref }}
-    # Never cancel a run on main: it may be publishing a release
-    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    cancel-in-progress: true
 
 jobs:
     check-and-lint:
@@ -32,44 +31,27 @@ jobs:
             fail-fast: false
             matrix:
                 node-version: [22.x, 24.x, 26.x]
-                # No macOS: GitHub's macOS runners are often unavailable for hours and would hold up every release
-                os: [ubuntu-latest, windows-latest]
+                os: [ubuntu-latest, windows-latest, macos-latest]
+                # GitHub's macOS runners are scarce: test macOS on one Node version only
+                exclude:
+                    - os: macos-latest
+                      node-version: 22.x
+                    - os: macos-latest
+                      node-version: 26.x
         steps:
             - uses: ioBroker/testing-action-adapter@v1
               with:
                   node-version: ${{ matrix.node-version }}
                   os: ${{ matrix.os }}
 
-    # A push to main whose package.json version is not on npm yet is a release: no manual tag needed.
-    # (Pushing a vX.Y.Z tag by hand still works as well.)
-    release-check:
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        runs-on: ubuntu-latest
-        outputs:
-            version: ${{ steps.check.outputs.version }}
-        steps:
-            - uses: actions/checkout@v6
-            - id: check
-              run: |
-                  NAME=$(node -p "require('./package.json').name")
-                  VERSION=$(node -p "require('./package.json').version")
-                  if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-                      echo "$NAME@$VERSION is already on npm: nothing to release"
-                  else
-                      echo "$NAME@$VERSION is not on npm yet: releasing"
-                      echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-                  fi
-
-    # Publishes to npm with trusted publishing (no token) and creates the GitHub release and tag.
-    # Trusted publisher on npmjs.com: GitHub Actions, workflow file test-and-release.yml
+    # Publishes to npm with trusted publishing (no token): register this workflow once on npmjs.com
+    # (package settings → Trusted publisher → GitHub Actions, workflow file test-and-release.yml)
     deploy:
-        needs: [check-and-lint, adapter-tests, release-check]
+        needs: [check-and-lint, adapter-tests]
         if: |
-            always() &&
-            needs.check-and-lint.result == 'success' &&
-            needs.adapter-tests.result == 'success' &&
+            contains(github.event.head_commit.message, '[skip ci]') == false &&
             github.event_name == 'push' &&
-            (startsWith(github.ref, 'refs/tags/v') || needs.release-check.outputs.version != '')
+            startsWith(github.ref, 'refs/tags/v')
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -78,6 +60,4 @@ jobs:
             - uses: ioBroker/testing-action-deploy@v1
               with:
                   node-version: '24.x'
-                  # On main the version comes from package.json; on a tag push from the tag itself
-                  tag: ${{ needs.release-check.outputs.version }}
                   github-token: ${{ secrets.GITHUB_TOKEN }}

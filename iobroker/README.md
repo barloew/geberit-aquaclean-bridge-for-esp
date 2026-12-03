@@ -440,6 +440,10 @@ and the service terms of your installer.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.6 (2026-12-03)
+
+- (barloew) Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the adapter tests run on macOS again.
+
 ### 0.1.5 (2026-12-02)
 
 - (barloew) The bridge's time zone select gets the fixed state `bridge.settings.timezone` with names in all languages. Its name comes in the firmware language, so it used to end up as e.g. `bridge.other.tijdzone`; that old state is removed.
