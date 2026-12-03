@@ -6,7 +6,7 @@
 
 ## AquaClean-Bridge-Adapter für ioBroker
 
-Holt Ihr **Geberit AquaClean Dusch-WC** über die
+Holt Ihr **[Geberit AquaClean](https://www.geberit.com/) Dusch-WC** über die
 [Geberit AquaClean Bridge for ESP](https://github.com/barloew/geberit-aquaclean-bridge-for-esp) in ioBroker: ein
 kleiner ESP32-S3 neben dem WC, der die einzige Bluetooth-Verbindung des WCs hält und sie gleichzeitig mit Ihrem
 Smart Home, der Geberit-Fernbedienung und der Geberit Home App teilt.
@@ -430,6 +430,11 @@ Bitte nicht die Issues dieses Repositorys verwenden: Es enthält nur die veröff
 Alles bleibt in Ihrem Netzwerk: Der Adapter spricht nur mit der Bridge, verschlüsselt mit dem Native-API-Schlüssel.
 Der Schlüssel wird verschlüsselt in der ioBroker-Konfiguration gespeichert. Der Adapter sendet keine Daten an
 andere Stellen.
+
+Einige Datenpunkte enthalten persönliche oder vertrauliche Daten, lesbar für alle mit Zugriff auf die Datenpunkte
+in ioBroker: den Apple-Home-Einrichtungscode (`bridge.info.homekit_code`), Seriennummer und Bluetooth-Adresse des
+WCs, die Benutzernamen der Profile. Die IRKs werden nur maskiert angezeigt. Denken Sie daran, wenn Sie einen
+Objekt-Export teilen oder anderen Zugriff auf ioBroker geben.
 
 ## Haftungsausschluss
 

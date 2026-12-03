@@ -13,7 +13,7 @@
 
 ## AquaClean Bridge adapter for ioBroker
 
-Brings your **Geberit AquaClean shower toilet** into ioBroker through the
+Brings your **[Geberit AquaClean](https://www.geberit.com/) shower toilet** into ioBroker through the
 [Geberit AquaClean Bridge for ESP](https://github.com/barloew/geberit-aquaclean-bridge-for-esp): a small ESP32-S3
 next to the toilet that keeps the toilet's only Bluetooth connection and shares it with your smart home, the
 Geberit remote control and the Geberit Home app at the same time.
@@ -426,6 +426,11 @@ Please don't use the issues of this repository: it only holds the published copy
 
 Everything stays on your network: the adapter talks only to the bridge, encrypted with the native API key. The
 key is stored encrypted in the ioBroker configuration. The adapter sends no data anywhere else.
+
+Some states hold personal or sensitive data, readable by everyone with access to ioBroker's states: the
+Apple Home setup code (`bridge.info.homekit_code`), the toilet's serial number and Bluetooth address, the user names
+of the profiles. The IRKs are only ever shown masked. Keep this in mind when you share an object export or give
+other people access to ioBroker.
 
 ## Disclaimer
 
