@@ -136,7 +136,7 @@ Needs Node.js 22 or newer and js-controller 7.0.7 or newer.
    `aquaclean-bridge.0`.
 
 The adapter's [README](https://github.com/barloew/ioBroker.aquaclean-bridge#readme) describes every state, with
-examples for scripts and the remote control buttons ([German](https://github.com/barloew/ioBroker.aquaclean-bridge/blob/main/docs/de/README.md)).
+examples for scripts and the remote control buttons ([German](https://github.com/barloew/ioBroker.aquaclean-bridge/blob/main/doc/de/README.md)).
 Report problems with the adapter here, in this repository's [issues](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/issues/new/choose)
 (pick *ioBroker* as home automation system), and ask questions in
 [Discussions](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/discussions) — not in the adapter
