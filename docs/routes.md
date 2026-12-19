@@ -21,8 +21,8 @@ Both routes expose the same functions and entities. Choose one; you can switch l
 They differ only in how Home Assistant groups the entities into devices: the native API route splits them
 into separate devices (toilet, active session, maintenance, user profiles 1–6), while the MQTT route
 currently shows all entities under one device. A per-sub-device split over MQTT is **planned** — it will be
-turned on once ESPHome releases its opt-in MQTT sub-device support (`sub_device_topics`, PR #20353; approved,
-not yet merged). Until then, pick the native API route if the separate-devices layout matters to you.
+turned on once ESPHome releases its opt-in MQTT sub-device support (`sub_device_topics`, PR #20353; merged,
+not yet released). Until then, pick the native API route if the separate-devices layout matters to you.
 
 ## Install method (how the firmware gets onto the ESP)
 
@@ -38,7 +38,9 @@ not yet merged). Until then, pick the native API route if the separate-devices l
 - **Home Assistant ESPHome add-on** — build and flash from within Home Assistant; it is an own-YAML build, so
   follow the ESPHome bullet above (start from `examples/atoms3-lite.yaml`, broker in substitutions). You can
   pull the packages straight from GitHub (`github://barloew/geberit-aquaclean-bridge-for-esp/...@<ref>`), so
-  no local checkout is needed.
+  no local checkout is needed. The add-on must be a **2026.10** version: the bridge does not build with ESPHome
+  2026.11 or newer yet ([#7](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/issues/7)). With a newer add-on,
+  use the web installer, or build on a computer with `pip install esphome==2026.10.2`.
 
 The install method is a matter of preference and of the system you connect to; it does not change what the
 bridge can do. **Physical maintenance** (descaling, arm cleaning, calibration, filter replacement) is gated

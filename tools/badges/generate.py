@@ -32,7 +32,7 @@ ROUTE_HOMEKIT = ("optional · also stand-alone", "#F59E0B", "#1F2937")
 
 # file name, label, logo (relative to images/), (value, colour, text colour)
 BADGES = [
-    ("esphome", "ESPHome", "brands/esphome.svg", ("2026.10+", "#1F2937", "#FFFFFF")),
+    ("esphome", "ESPHome", "brands/esphome.svg", ("2026.10", "#1F2937", "#FFFFFF")),
     ("home-assistant-api", "Home Assistant", "brands/home-assistant.svg", ROUTE_API),
     ("homey-api", "Homey", "brands/homey.svg", ROUTE_API),
     ("iobroker-api", "ioBroker", "brands/iobroker.svg", ROUTE_API),

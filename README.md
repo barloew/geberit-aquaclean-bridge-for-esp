@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/barloew/geberit-aquaclean-bridge-for-esp/releases"><img src="https://img.shields.io/github/v/release/barloew/geberit-aquaclean-bridge-for-esp?label=release" alt="Latest release"></a>
-  <img src="images/badges/esphome.svg" alt="ESPHome 2026.10 or newer">
+  <img src="images/badges/esphome.svg" alt="ESPHome 2026.10">
 </p>
 
 <p>
@@ -182,7 +182,7 @@ Open the [web installer](https://barloew.github.io/geberit-aquaclean-bridge-for-
 No home automation system? Flash either image and skip the route setup above. Open the bridge's web page (`http://aquaclean-xxxxxx.local`), turn on the **Apple Home** switch, and add the accessory in the Home app — see [Step 8](#user-content-open-step-8-add-apple-home "Optional, also without any other system: turn on the Apple Home switch and add the accessory in the Home app."). For the toilet to recognize you and load your profile, also capture your IRK ([Step 7](#user-content-open-step-7-set-up-your-users "Up to six profiles: link a phone, watch or tracker, pick a welcome light color and tune the range.")).
 
 > [!IMPORTANT]
-> The ready-made firmware has no password on its web page and on firmware updates, and no TLS: anyone on your network can open the page. For a web-page password, encrypted MQTT (`web_auth.yaml`, `mqtt_tls.yaml`), or a compile-time API key, build with ESPHome YAML instead: copy [`examples/atoms3-lite.yaml`](examples/atoms3-lite.yaml) — it fits every board: set the `board:` line, `route:` and your [language](#user-content-open-languages "Entity names in your language, in Geberit's own terminology. How to choose or add a language.") — fill in `secrets.yaml`, and flash with ESPHome 2026.10 or newer. On the native API route, HA's *Allow the device to perform Home Assistant actions* enables the Show IRK notification.
+> The ready-made firmware has no password on its web page and on firmware updates, and no TLS: anyone on your network can open the page. For a web-page password, encrypted MQTT (`web_auth.yaml`, `mqtt_tls.yaml`), or a compile-time API key, build with ESPHome YAML instead: copy [`examples/atoms3-lite.yaml`](examples/atoms3-lite.yaml) — it fits every board: set the `board:` line, `route:` and your [language](#user-content-open-languages "Entity names in your language, in Geberit's own terminology. How to choose or add a language.") — fill in `secrets.yaml`, and flash with ESPHome 2026.10 (newer versions do not work yet). On the native API route, HA's *Allow the device to perform Home Assistant actions* enables the Show IRK notification.
 
 > [!NOTE]
 > Only one bridge may run per toilet. Switch off any previous ESP first.
@@ -772,7 +772,7 @@ Arabic, Hebrew, Russian, Ukrainian, Chinese and Korean use no Latin letters, whi
 
 - **Finding the toilet.** `toilet_mac` is optional. Without it, the bridge looks for Geberit toilets, waits 10 s and takes the one with the strongest signal. **Search for a nearby toilet** forgets it and searches again. Other bridges advertise like a toilet too, so place each bridge closest to its own toilet or set `toilet_mac`.
 - **Finding the remote control.** `remote_mac` is optional. The device that pairs while **Pair remote control** is on is stored as the remote control; **Unpair remote control** removes it.
-- **Requirements.** ESPHome 2026.10 or newer, with ESP-IDF.
+- **Requirements.** ESPHome 2026.10.x, with ESP-IDF. ESPHome 2026.11 and newer do not work yet, see [#7](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/issues/7 "ESPHome 2026.11 and newer: what has to change."); the web installer firmware is not affected.
 - **Updating.** Web installer: install the new version from the same page without erasing the device (settings stay), or upload the `.ota.bin` on the bridge's web page. ESPHome YAML: change the version in the `github://…@vX.Y.Z` lines and install. With a local copy of the project, use **Clean Build Files** in the ESPHome dashboard after replacing it, otherwise ESPHome may keep building old files. See [`CHANGELOG.md`](CHANGELOG.md "What changed in each release.") for what changed.
 - **Orientation light changes** are written to both the stored and the active value, so the light changes at once, also when the change comes from the app.
 - **Logs.** The bridge keeps no log files: the log is a live stream (dashboard, web interface). The component's log follows `language:`; ESPHome's own messages stay English. `ble_device_base: INFO` under `logger: logs:` hides ESPHome's messages about other Apple devices nearby.

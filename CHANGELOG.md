@@ -4,10 +4,12 @@
 
 - **MQTT device split.** Over the MQTT route all entities currently appear under one Home Assistant device;
 the native API route already splits them into separate devices (toilet, active session, maintenance, user
-profiles 1–6). ESPHome's opt-in MQTT sub-device support (`sub_device_topics`, PR #20353 — approved, not yet
-merged/released) will let MQTT do the same. When it ships, set `sub_device_topics: true` in
-`packages/mqtt.yaml` and rebuild the web-installer firmware so MQTT installs get the device split too, with
-no ESPHome needed on the user's side.
+profiles 1–6). ESPHome's opt-in MQTT sub-device support (`sub_device_topics`, PR #20353 — merged on
+2026-12-16, not yet released) will let MQTT do the same, in one release with support for ESPHome 2026.11 and newer.
+Work on it starts when ESPHome 2027.1 is out as a stable version; conditions and tests: `docs/RELEASE_TEST_PLAN.md`.
+Then set `sub_device_topics: true` in `packages/mqtt.yaml` and rebuild the web-installer firmware so MQTT installs get
+the device split too, with no ESPHome needed on the user's side. Until then the bridge builds with ESPHome 2026.10.x
+only (#7).
 
 ## Node-RED flow on the Flow Library — 2026-12-02
 
