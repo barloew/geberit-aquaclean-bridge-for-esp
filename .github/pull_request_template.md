@@ -4,7 +4,7 @@
 
 <!-- One or two sentences. Link the issue it closes: "Closes #123". -->
 
-## AI assistance (required)
+## AI assistance (required for contributors)
 
 State whether AI wrote or helped write this PR. Keep exactly one `AI-Assistance:` line below and set its
 value to `none`, `assisted`, or `generated` (you may name the tool in parentheses for the last two). A CI

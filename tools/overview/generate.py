@@ -66,10 +66,10 @@ FONT_FILES = {
     (800, True): "Inter-ExtraBoldItalic.otf",
 }
 
-# Repository rules (CLAUDE.md) the image must follow; checked on every run.
+# Repository rules the image must follow; checked on every run.
 BANNED_LOGOS = re.compile(r"bluetooth|wi-?fi|usb|apple|geberit", re.I)
 BANNED_WORDS = re.compile(r"\b(prox[a-z]*|anal|anale|anaal|analny|analna|analne)\b", re.I)
-# Reverse-engineering internals never go into a published image (CLAUDE.md, secrecy guardrails).
+# Reverse-engineering internals never go into a published image.
 INTERNALS = re.compile(r"\b0x[0-9a-f]{2,}\b|\bdp-?id\b|\bpsk\b|\bcrc\b|\bgatt\b", re.I)
 MATRIX_OK = {"validated", "supported"}
 
@@ -341,7 +341,7 @@ class Ctx:
         if kind != "logo":
             raise GenError(f"logo '{ref}' must start with logo:")
         if BANNED_LOGOS.search(name):
-            raise GenError(f"'{name}': Bluetooth, Wi-Fi, USB, Apple and Geberit logos are not used (CLAUDE.md)")
+            raise GenError(f"'{name}': Bluetooth, Wi-Fi, USB, Apple and Geberit logos are not used")
         path = BRAND_DIR / name
         if not path.exists():
             raise GenError(f"unknown logo '{ref}' (expected in images/brands/)")
@@ -678,9 +678,9 @@ def lint(cx: Ctx) -> None:
     for s in cx.texts:
         m = BANNED_WORDS.search(s)
         if m and m.group(1).lower().startswith("prox"):
-            raise GenError(f"{s!r}: our product is a bridge, never a proxy (CLAUDE.md)")
+            raise GenError(f"{s!r}: our product is a bridge, never a proxy")
         if m:
-            raise GenError(f"{s!r}: use 'shower', keep 'anal' out of the documentation (CLAUDE.md)")
+            raise GenError(f"{s!r}: use 'shower', keep 'anal' out of the documentation")
         if INTERNALS.search(s):
             raise GenError(f"{s!r} looks like a protocol internal; images name functions, never internals")
 

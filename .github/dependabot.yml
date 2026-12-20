@@ -17,7 +17,7 @@ updates:
     commit-message:
       prefix: deps
 
-  # The ioBroker adapter: iobroker/ is its source (the adapter repository is a copy, see CLAUDE.md), so its
+  # The ioBroker adapter: iobroker/ is its source (the adapter repository is a copy), so its
   # updates are proposed here and reach the adapter repository with tools/sync_iobroker.sh.
   - package-ecosystem: npm
     directory: "/iobroker"

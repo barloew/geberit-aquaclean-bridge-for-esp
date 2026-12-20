@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the local compile check in an empty environment (see CLAUDE.md, "Compiling the firmware").
+# One-time setup of the local compile check in an empty environment.
 # Usage: tools/compile_check/setup.sh [esphome version]   (default: the version CI uses)
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/../.." && pwd)

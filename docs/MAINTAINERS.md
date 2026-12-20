@@ -171,14 +171,14 @@ These exist on `main` (and most are mirrored on the other branch, which document
   repo-wide). Issue triage is handled repo-wide from `main`; the `series-250-bridge` branch deliberately runs
   only a PR-scoped `claude.yml` so it isn't duplicated. Both use repo secret `ANTHROPIC_API_KEY` and the Claude
   GitHub App.
-- **`pr-ai-disclosure.yml`**: every PR description must contain `AI-Assistance: none|assisted|generated`
-  (see `pull_request_template.md`) or the check fails.
+- **`pr-ai-disclosure.yml`**: PRs from contributors must state `AI-Assistance: none|assisted|generated`
+  (see `pull_request_template.md`) or the check fails. PRs by the repository owner and bots are not subject to it.
 - **`labeler.yml`**: path-based PR labels from `.github/labeler.yml`. **`labels.yml`**: creates the label set
   from `.github/labels.yml`.
 - **`.coderabbit.yaml`**: CodeRabbit review config (`language: en`).
 - **Dependabot** (`.github/dependabot.yml`): keeps GitHub Actions versions current.
 - **`CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`** under `.github/`: review ownership, contribution rules
-  (English working language; AI disclosure), and the private security-report channel. Security or captured-protocol
+  (English working language; AI disclosure for contributors), and the private security-report channel. Security or captured-protocol
   findings go through `SECURITY.md`, never a public issue/PR.
 
 ---
@@ -261,6 +261,6 @@ Limits to know:
 - **Two branches stay apart.** No cross-merges. A fix usually applies to exactly one framework.
 - **Protocol internals stay private.** The Series 250 "protocol v2" / Arendi internals (DpIds, frames, keyset/trust)
   are never committed to a public file or published; only function names appear in user-facing pages.
-- **AI authorship is disclosed** on every PR, and the English working language holds across issues/PRs/discussions.
+- **Contributors disclose AI assistance** in their PRs, and the English working language holds across issues/PRs/discussions.
 - **Vendored code is left alone** (`homekit_sdk/`, `qrcodegen.*`): excluded from formatting/lint, updated only by
   re-vendoring.

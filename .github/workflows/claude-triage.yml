@@ -24,7 +24,6 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          # No AI attribution in commits, PRs or comments (see CLAUDE.md, house rules).
           settings: '{"includeCoAuthoredBy": false, "attribution": {"commit": "", "pr": ""}}'
           prompt: |
             You are triaging a new GitHub issue for the Geberit AquaClean Bridge for ESP (an ESPHome
@@ -56,8 +55,7 @@ jobs:
                openHAB -> `openhab`, Node-RED -> `node-red`, Domoticz -> `domoticz`,
                Apple Home (HomeKit) -> `homekit`. For "Other", "None / stand-alone" or if absent, add no
                platform label.
-            Never add an AI attribution or footer line (such as "Generated with Claude Code") to a comment.
-            Keep any comment to a few sentences. Do not close the issue. Do not change the title or body.
+            Keep any comment to a few sentences, without a footer line. Do not close the issue. Do not change the title or body.
           claude_args: "--allowed-tools Bash(gh:*)"
         env:
           GH_TOKEN: ${{ github.token }}

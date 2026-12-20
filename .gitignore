@@ -3,7 +3,7 @@ __pycache__/
 secrets.yaml
 compile-check*.yaml
 
-# Private reverse-engineering material — never commit (see CLAUDE.md)
+# Private reverse-engineering material — never commit
 *_RE.zip
 Geberit_AquaClean_RE*
 Protocolversies_v1_v2.md
@@ -13,3 +13,5 @@ errorcodes_*.csv
 /private/
 *.pcap
 .DS_Store
+/CLAUDE.md
+.claude/
