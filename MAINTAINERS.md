@@ -124,9 +124,8 @@ is unverified, so always re-test on the board after a change that compiles.
 
 ### 3.2 Shared governance workflows
 
-- **Claude** — `claude.yml` is **PR-only** here (mention `@claude` in a PR review or review comment). New
-  issues and `@claude` in issue comments are handled **repo-wide from `main`**, so they are intentionally not
-  duplicated on this branch. Uses the repo secret `ANTHROPIC_API_KEY` and the Claude GitHub App.
+- **Issue labels**: new issues are labelled repo-wide by `issue-labels.yml` on `main`, so it is intentionally not
+  duplicated on this branch.
 - **`pr-ai-disclosure.yml`**: same file as on `main`. PRs from contributors must state
   `AI-Assistance: none|assisted|generated` (see the PR template) or carry the matching label, or the check fails.
   PRs by the repository owner and bots are not subject to it.
