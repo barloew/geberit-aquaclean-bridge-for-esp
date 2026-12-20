@@ -127,7 +127,7 @@ is unverified, so always re-test on the board after a change that compiles.
 - **Claude** — `claude.yml` is **PR-only** here (mention `@claude` in a PR review or review comment). New
   issues and `@claude` in issue comments are handled **repo-wide from `main`**, so they are intentionally not
   duplicated on this branch. Uses the repo secret `ANTHROPIC_API_KEY` and the Claude GitHub App.
-- **`pr-ai-disclosure.yml`**: every PR description must contain `AI-Assistance: none|assisted|generated`
+- **`pr-ai-disclosure.yml`**: PRs from contributors (not the repository owner) must contain `AI-Assistance: none|assisted|generated`
   (see the PR template) or the check fails.
 - **`labeler.yml`** (+ `.github/labeler.yml`): path-based PR labels. The label *set* is created repo-wide from
   `main`'s `labels.yml`.
@@ -191,4 +191,4 @@ as needed. Field-test reports (posted in the *Field testing* discussion category
   so `s_cli`/`s_toilet_conn` reads race with `acli_free` on disconnect — add a lock (or move the check onto the
   host task) before relying on it in production. The rung-3 `nimble_port_stop/deinit/init` sequence is unverified;
   confirm the teardown order on your ESP-IDF. Both are noted in `firmware/README.md`.
-- **AI authorship is disclosed** on every PR; English is the working language across issues/PRs/discussions.
+- **Contributors disclose AI assistance** in their PRs; English is the working language across issues/PRs/discussions.

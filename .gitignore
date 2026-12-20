@@ -4,7 +4,9 @@ sdkconfig.old
 managed_components/
 __pycache__/
 
-# Private reverse-engineering material — never commit (see CLAUDE.md and MAINTAINERS.md §0)
+# Private reverse-engineering material — never commit (see MAINTAINERS.md §0)
+/CLAUDE.md
+.claude/
 *_RE.zip
 Geberit_AquaClean_RE*
 Protocolversies_v1_v2.md
@@ -18,7 +20,7 @@ errorcodes_*.csv
 # and fill in the 16 bytes before building; never commit it.
 firmware/main/aquaclean_bridge_id.c
 
-# Generated datapoint table (from the private RE data — see CLAUDE.md and MAINTAINERS.md §0).
+# Generated datapoint table (from the private RE data — see MAINTAINERS.md §0).
 # Never commit it. Copy alba_dp_table.example.h to this file for a local compile-only build;
 # release builds inject the real table from the ALBA_DP_TABLE_H secret (see release-alba.yml).
 firmware/main/alba_dp_table.h

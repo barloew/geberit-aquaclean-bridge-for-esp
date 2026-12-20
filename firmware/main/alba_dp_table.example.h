@@ -1,7 +1,7 @@
 /* Example stub of the generated datapoint table.
  *
  * The real table is generated from the private reverse-engineering data (see
- * CLAUDE.md and MAINTAINERS.md §0) and is NOT committed. At release time CI
+ * MAINTAINERS.md §0) and is NOT committed. At release time CI
  * writes the real firmware/main/alba_dp_table.h from the ALBA_DP_TABLE_H secret
  * (see .github/workflows/release-alba.yml); for local or CI compile-only builds,
  * copy this stub to alba_dp_table.h first.
