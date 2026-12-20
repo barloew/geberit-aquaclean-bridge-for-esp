@@ -199,7 +199,7 @@ static const char PAGE[] =
     "'Clean shower head: Douche + + together (arm extends)','Retract arm: Douche',"
     "'Descaling: Douche + - held 5 s'],"
     "'App - same functions (pure-app session)':["
-    "'Anal shower start/stop','Shower jet strength (1-5)','Oscillation on/off',"
+    "'Shower start/stop','Shower jet strength (1-5)','Oscillation on/off',"
     "'Shower-arm position (1-5)','Water temperature (1-5)','Water heating on/off',"
     "'Descaling (Maintenance and care -> Descaling)'],"
     "'App - profiles and info':['Switch user profile / personal settings',"

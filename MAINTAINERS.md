@@ -127,8 +127,9 @@ is unverified, so always re-test on the board after a change that compiles.
 - **Claude** — `claude.yml` is **PR-only** here (mention `@claude` in a PR review or review comment). New
   issues and `@claude` in issue comments are handled **repo-wide from `main`**, so they are intentionally not
   duplicated on this branch. Uses the repo secret `ANTHROPIC_API_KEY` and the Claude GitHub App.
-- **`pr-ai-disclosure.yml`**: PRs from contributors (not the repository owner) must contain `AI-Assistance: none|assisted|generated`
-  (see the PR template) or the check fails.
+- **`pr-ai-disclosure.yml`**: same file as on `main`. PRs from contributors must state
+  `AI-Assistance: none|assisted|generated` (see the PR template) or carry the matching label, or the check fails.
+  PRs by the repository owner and bots are not subject to it.
 - **`labeler.yml`** (+ `.github/labeler.yml`): path-based PR labels. The label *set* is created repo-wide from
   `main`'s `labels.yml`.
 - **CodeRabbit** (`.coderabbit.yaml`): this branch has **its own** config — CodeRabbit reads it from the PR's
