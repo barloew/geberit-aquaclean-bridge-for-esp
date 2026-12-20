@@ -167,10 +167,10 @@ Pinned: Python 3.12, ESPHome **2026.10.2**, ruff **0.15.16**. `clang-format` con
 
 These exist on `main` (and most are mirrored on the other branch, which documents its own copies):
 
-- **Claude** — `claude.yml` (PR review/comment `@claude`) + `claude-triage.yml` (issues and issue comments,
-  repo-wide). Issue triage is handled repo-wide from `main`; the `series-250-bridge` branch deliberately runs
-  only a PR-scoped `claude.yml` so it isn't duplicated. Both use repo secret `ANTHROPIC_API_KEY` and the Claude
-  GitHub App.
+- **`issue-labels.yml`**: labels every new issue, for both branches, from the answers in the issue form: route, home
+  automation system and Series 250 (Alba). No secret and no checkout; the issue text is only compared with fixed
+  answers. Change it together with the options in `.github/ISSUE_TEMPLATE/`. For an existing issue: *Run workflow* with
+  the issue number.
 - **`pr-ai-disclosure.yml`**: PRs from contributors must state `AI-Assistance: none|assisted|generated`
   (see `pull_request_template.md`) or the check fails. PRs by the repository owner and bots are not subject to it.
 - **`labeler.yml`**: path-based PR labels from `.github/labeler.yml`. **`labels.yml`**: creates the label set

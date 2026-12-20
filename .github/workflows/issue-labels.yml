@@ -1,0 +1,66 @@
+name: Issue labels
+
+# Labels a new issue from the answers in the issue form: the connection route, the home automation system and the
+# Series 250 (Alba) firmware. The form itself sets bug / enhancement / new-model and needs-triage.
+#
+# The issue text is only compared with the fixed answers below; nothing in it is executed. Works for every reporter
+# and needs no secret. When an option in .github/ISSUE_TEMPLATE changes, change it here too.
+#
+# By hand for an existing issue: Actions -> Issue labels -> Run workflow, with the issue number.
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number
+        required: true
+        type: number
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const number = context.payload.issue?.number ?? Number(context.payload.inputs.issue);
+            const target = { ...context.repo, issue_number: number };
+            const { data: issue } = await github.rest.issues.get(target);
+            if (issue.pull_request) return core.notice(`#${number} is a pull request, nothing to do`);
+
+            // GitHub writes a form as "### <field label>", an empty line and the answer. The first match counts: the
+            // dropdowns come before the free text fields.
+            const body = (issue.body ?? '').replace(/\r\n/g, '\n');
+            const answer = (field) => {
+              const lines = body.split('\n');
+              const at = lines.findIndex((line) => line.trim() === `### ${field}`);
+              return at < 0 ? '' : (lines.slice(at + 1).find((line) => line.trim() !== '') ?? '').trim();
+            };
+
+            const ROUTE = { __proto__: null, 'Native API (ESPHome)': 'native-api', 'MQTT': 'mqtt' };
+            const PLATFORM = {
+              __proto__: null,
+              'Home Assistant': 'home-assistant',
+              'Homey': 'homey',
+              'ioBroker': 'iobroker',
+              'openHAB': 'openhab',
+              'Node-RED': 'node-red',
+              'Domoticz': 'domoticz',
+              'Apple Home (HomeKit)': 'homekit',
+            };
+            const labels = [
+              ROUTE[answer('Connection route')] ?? ROUTE[answer('Connection route this is about (if any)')],
+              PLATFORM[answer('Home automation system')],
+              answer('Which part?').startsWith('Series 250 bridge') || answer('Series (if you know it)').startsWith('250 ')
+                ? 'alba'
+                : undefined,
+            ].filter(Boolean);
+
+            if (labels.length === 0) return core.notice(`#${number}: no labels to add`);
+            await github.rest.issues.addLabels({ ...target, labels });
+            core.notice(`#${number}: added ${labels.join(', ')}`);
