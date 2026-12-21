@@ -25,9 +25,11 @@ CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 # standard, stable configuration (the main bridge runs BLE alongside WiFi too).
 CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
 
-# --- 16 MB flash + custom partitions: room for BLE + WiFi + HTTP server ---
-# The T-Dongle-S3 has 16 MB flash (confirmed on hardware: bootloader reports "SPI Flash Size : 16MB").
-# The partition table uses ~3 MB, so this only corrects the declared size to match the chip.
-CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# --- 8 MB flash + custom partitions: room for BLE + WiFi + HTTP server ---
+# The partition table ends at 0x310000 (~3.1 MB), so 8 MB is ample. Declare the smallest size
+# we support, not the largest: an image whose header claims more flash than the chip has does
+# not boot, while a larger chip (e.g. the 16 MB T-Dongle-S3 or a DevKitC-1 N16R8) runs an
+# 8 MB image fine and just leaves the rest unused.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
