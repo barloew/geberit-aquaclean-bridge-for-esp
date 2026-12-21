@@ -29,22 +29,16 @@ source or binaries. Each is governed by its own license — consult the project 
 
 ## Trademarks
 
-All product names, trade names, logos and marks are the property of their respective owners and are used here
-only for **nominative and descriptive purposes** (identifying compatible hardware, models, protocols and
-integrations). Their use does not imply any affiliation, endorsement or sponsorship. This project is an
-independent, unofficial effort and is **not** affiliated with, endorsed or sponsored by Geberit AG. In
-particular:
+This project is an independent, unofficial effort and is **not** affiliated with, endorsed or sponsored by
+**Geberit AG**. **Geberit**, **AquaClean**, **Alba** and the other model names are trademarks of Geberit AG and/or
+its group companies.
 
-- **Geberit**, **AquaClean**, **Alba** (and the other model names) — trademarks of **Geberit AG** and/or its
-  group companies.
-- **Apple**, **Apple Home**, **HomeKit**, **Siri** — trademarks of **Apple Inc.**
-- **Bluetooth** — trademark of **Bluetooth SIG, Inc.**
-- **Wi-Fi** — trademark of the **Wi-Fi Alliance**.
-- **Espressif**, **ESP32** — trademarks of **Espressif Systems**.
-- **MQTT** — a trademark of **OASIS**.
-- **Home Assistant**, **ESPHome** — trademarks of their respective project / owner (Open Home Foundation).
-- **Homey**, **openHAB**, **Node-RED**, **Domoticz**, **ioBroker** — trademarks or marks of their respective
-  projects and owners.
-- **Apache Mynewt**, **Mbed TLS** — projects of the **Apache Software Foundation** / **Linaro / TrustedFirmware**.
+These and all other names are used only for **nominative and descriptive purposes** (identifying compatible
+hardware, models, protocols and integrations), which implies no affiliation or endorsement. The owners of the other
+names used on this branch (Apple, Bluetooth, Wi-Fi, Espressif, MQTT and the home-automation systems) are listed
+once for the whole project, in the [Trademarks section on
+`main`](https://github.com/barloew/geberit-aquaclean-bridge-for-esp/blob/main/THIRD_PARTY_NOTICES.md#trademarks).
+Not in that list: **Apache Mynewt** and **Mbed TLS**, projects of the **Apache Software Foundation** and **Linaro /
+TrustedFirmware** respectively.
 
 All other trademarks remain the property of their respective owners.
