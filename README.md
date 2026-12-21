@@ -807,13 +807,9 @@ This isn't the only way to bring a Geberit AquaClean into home automation — **
 
 This project is an independent, unofficial open-source initiative and is **not** affiliated with, endorsed, sponsored, or supported by **Geberit AG** or any of its group companies.
 
-**Geberit**, **AquaClean**, and all related product names, trade names, logos, and marks are trademarks or registered trademarks of **Geberit AG** and/or its group companies.
+**Geberit**, **AquaClean** and all related product names are trademarks or registered trademarks of **Geberit AG** and/or its group companies. These and all other names and logos in this repository belong to their owners and are used only to identify compatible hardware, models, protocols and integrations. The owners and terms are listed in the third-party notices, under [Trademarks](THIRD_PARTY_NOTICES.md#trademarks "Third-party components, embedded assets and logos, with their owners and licenses.") and [Logos](THIRD_PARTY_NOTICES.md#logos "Third-party components, embedded assets and logos, with their owners and licenses.").
 
-Any use of these names or marks in this repository is solely for **nominative and descriptive purposes**, such as identifying compatible hardware, models, or protocols. It does not imply any official association, partnership, or approval. All other trademarks remain the property of their respective owners.
-
-The logos of ESPHome, Home Assistant, Homey, ioBroker, openHAB, Node-RED, Domoticz, MQTT and Espressif in the overview image and the badges belong to their owners. They are used unmodified, only to show compatibility, and are not covered by this project's license; no Geberit, Apple, Bluetooth or Wi-Fi logos are used. See [Logos](THIRD_PARTY_NOTICES.md#logos "Third-party components, embedded assets and logos, with their owners and licenses.").
-
-The Node-RED icon is by **Nick O'Leary** (OpenJS Foundation), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It is used unmodified.
+The Node-RED icon is by **Nick O'Leary** (OpenJS Foundation), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and is used unmodified.
 
 This software is provided "as is", without warranty of any kind. Use at your own risk. To the extent permitted by law, the authors accept no liability for any injury or damage arising from its use, including scalding, slipping, water damage or damage to the toilet. Using unofficial software with your device may affect its manufacturer warranty and the service terms of your installer and/or service provider.
 
