@@ -470,7 +470,7 @@ jobs:
         board: [{boards}]
         language: [{languages}]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: esphome/build-action@v7
         id: esphome
         with:
@@ -481,7 +481,7 @@ jobs:
         run: |
           mkdir -p out/${{{{ matrix.route }}}}/${{{{ matrix.board }}}}/${{{{ matrix.language }}}}
           cp -r "${{{{ steps.esphome.outputs.name }}}}"/* out/${{{{ matrix.route }}}}/${{{{ matrix.board }}}}/${{{{ matrix.language }}}}/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: firmware-${{{{ matrix.route }}}}-${{{{ matrix.board }}}}-${{{{ matrix.language }}}}
           path: out
@@ -493,8 +493,8 @@ jobs:
       name: github-pages
       url: ${{{{ steps.deployment.outputs.page_url }}}}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
       - name: Assemble site
@@ -514,11 +514,11 @@ jobs:
             echo "No Alba firmware.bin available (no release, or the release has no asset yet);"
             echo "the Series 250 installer page ships without a binary. This never blocks the 248 deploy."
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 """
 
 
