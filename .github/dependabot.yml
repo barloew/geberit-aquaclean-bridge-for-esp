@@ -35,6 +35,9 @@ updates:
       # follows the lowest supported Node.js version (engines), not the newest
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # major TypeScript upgrades are done by hand and tested against the adapter
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]  
     groups:
       iobroker-dev:
         dependency-type: development
