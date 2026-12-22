@@ -1,6 +1,7 @@
 # CodeRabbit configuration for the series-250-bridge branch (ESP-IDF / NimBLE firmware).
-# CodeRabbit reads this from the PR's base branch, so this branch needs its own copy; the main
-# branch has a separate one tuned for the ESPHome component. Docs: https://docs.coderabbit.ai/guides/configure-coderabbit
+# CodeRabbit reads the file on the PR branch for pull requests from this repository's own branches,
+# and the target branch's copy for pull requests from forks, so this branch keeps its own copy; the
+# main branch has a separate one tuned for the ESPHome component. Docs: https://docs.coderabbit.ai/guides/configure-coderabbit
 language: en
 early_access: false
 
@@ -13,6 +14,12 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # this branch is not the default branch, so it has to be listed to be reviewed automatically
+    base_branches:
+      - "^series-250-bridge$"
+    # dependency bumps are checked by CI; skipped quietly instead of a "review skipped" notice
+    ignore_usernames:
+      - "dependabot[bot]"
   path_filters:
     - "!**/alba_dp_table.h" # generated datapoint table (also skipped by clang-format CI)
     - "!**/node_modules/**"
