@@ -17,8 +17,9 @@ const messages = require('@2colors/esphome-native-api/lib/utils/messages');
 
 const { pb } = messages;
 
-// The library only maps the message ids it knows; an unknown id (e.g. an event) closes the connection. Register
-// every message of its own api.proto that the generated protobuf code has.
+// Up to 1.3.7 the library only mapped the message ids it knew, and an unknown id (e.g. an event) closed the
+// connection; 1.3.8 maps every id of its api.proto and skips unknown ones. Kept as a guard: register every message
+// of its own api.proto that the generated protobuf code has (a no-op on 1.3.8).
 (function registerAllMessages() {
     const proto = fs.readFileSync(
         path.join(path.dirname(require.resolve('@2colors/esphome-native-api/lib/protoc/api_pb')), 'api.proto'),

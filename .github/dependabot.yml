@@ -43,7 +43,8 @@ updates:
       default-days: 7
     open-pull-requests-limit: 15
     ignore:
-      # pinned on purpose: iobroker/lib/bridge.js uses the library's internal message table
+      # pinned on purpose: iobroker/lib/bridge.js uses the library's internal message table, so a new
+      # version is tested by hand (and homey/ keeps the same version)
       - dependency-name: "@2colors/esphome-native-api"
       # follows the lowest supported Node.js version (engines), not the newest
       - dependency-name: "@types/node"
