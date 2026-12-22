@@ -14,9 +14,10 @@ name = lambda k: g._entity_name(L, ent[k], True)
 
 cfg = {
     "esphome": {"name": "aquaclean-test", "friendly_name": "AquaClean Test",
-                "devices": [{"id": i, "name": L["devices"][gr], "relation": "via"} for gr, i in g.DEVICE_IDS.items()]},
+                "devices": [{"id": i, "name": L["devices"][gr]} for gr, i in g.DEVICE_IDS.items()]},
     "host": {},
     "logger": {"level": "INFO"},
+    # test-only key, also used by the CI job: the connection is encrypted like the bridge's own
     "api": {"port": 16053, "encryption": {"key": "6LzTxOw9e1XwhTSpdR7Gz2YSaM0Sv9nBr8bM2pE3dZs="}},
     "globals": [{"id": "shower", "type": "bool", "initial_value": "false"}],
     "binary_sensor": [

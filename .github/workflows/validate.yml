@@ -92,3 +92,37 @@ jobs:
       - run: pip install esphome==2026.10.2
       - name: Validate config
         run: esphome config firmware/aquaclean-${{ matrix.route }}-${{ matrix.board }}-${{ matrix.language }}.yaml
+
+  # The Homey app against a real ESPHome API server: an ESPHome host build with the bridge's names and sub-devices
+  # (homey/test/gen_host_yaml.py). Covers what unit tests cannot: real native-API frames (Time and Event included),
+  # the encrypted handshake and the pinned @2colors/esphome-native-api version.
+  homey-integration:
+    name: homey integration (ESPHome host)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: pip install esphome==2026.10.2
+      - name: Build the test server
+        run: |
+          python3 homey/test/gen_host_yaml.py . > aquaclean-test.yaml
+          esphome compile aquaclean-test.yaml
+      - name: Run the Homey integration test
+        working-directory: homey
+        run: |
+          npm ci --no-audit --no-fund
+          ../.esphome/build/aquaclean-test/.pioenvs/aquaclean-test/program > ../server.log 2>&1 &
+          sleep 3
+          AQ_HOST=127.0.0.1 AQ_PORT=16053 \
+            AQ_KEY="$(python3 -c "import yaml; print(yaml.safe_load(open('../aquaclean-test.yaml'))['api']['encryption']['key'])")" \
+            node test/run.js
+      - name: Server log
+        if: failure()
+        run: cat server.log

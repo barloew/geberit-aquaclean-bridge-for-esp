@@ -5,9 +5,12 @@
  * (template entities with the bridge's Dutch names and sub-devices). Exercises transport, name matching,
  * sub-device ids, states, events and every action kind through the real flow-card listeners.
  *
- *   python3 test/gen_host_yaml.py .. > aquaclean-test.yaml   # then drop api.encryption
+ *   python3 test/gen_host_yaml.py .. > aquaclean-test.yaml
  *   esphome compile aquaclean-test.yaml && ./.esphome/build/.../program &
- *   AQ_HOST=127.0.0.1 AQ_PORT=16053 node test/run.js
+ *   AQ_HOST=127.0.0.1 AQ_PORT=16053 AQ_KEY=<api.encryption.key from that file> node test/run.js
+ *
+ * Runs in CI as the "homey integration" job of .github/workflows/validate.yml. Start a fresh server for each run:
+ * the test toggles the shower state.
  */
 
 const assert = require('assert');
