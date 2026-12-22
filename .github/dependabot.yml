@@ -10,6 +10,19 @@ updates:
       actions:
         patterns: ["*"]
 
+  # The Series 250 branch has its own workflows; Dependabot only reads this file on the
+  # default branch, so that branch is listed here as a separate target.
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: series-250-bridge
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci(250)
+    groups:
+      actions-250:
+        patterns: ["*"]
+
   - package-ecosystem: npm
     directory: "/tools/steps"
     schedule:
@@ -37,7 +50,7 @@ updates:
         update-types: ["version-update:semver-major"]
       # major TypeScript upgrades are done by hand and tested against the adapter
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]  
+        update-types: ["version-update:semver-major"]
     groups:
       iobroker-dev:
         dependency-type: development
