@@ -1,0 +1,11 @@
+# CodeRabbit configuration for the ioBroker adapter repository (ioBroker.aquaclean-bridge).
+# This file lives in iobroker/ of the bridge repository and reaches the adapter repository with
+# tools/sync_iobroker.sh. The adapter repository is a copy: changes are made and reviewed in the
+# bridge repository, so automatic reviews are off here. A review can still be requested by hand.
+language: en
+reviews:
+  auto_review:
+    enabled: false
+  review_status: false
+chat:
+  auto_reply: false
