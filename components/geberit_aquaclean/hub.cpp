@@ -681,6 +681,7 @@ void AquaCleanHub::start_session_() {
   this->ever_connected_ = true;  // recovery evaluation only runs after the first successful connection
   this->status_.fill(-1);
   for (auto *s : this->settings_) {
+    if (s->kind() == KIND_LOCAL) continue;  // kept on the ESP: nothing reads it back
     s->forget();
     s->bad_reads = 0;
   }
@@ -739,6 +740,7 @@ void AquaCleanHub::enqueue_reads_(bool session_kind) {
 
 void AquaCleanHub::refresh_settings() {
   for (auto *s : this->settings_) {
+    if (s->kind() == KIND_LOCAL) continue;  // kept on the ESP: nothing reads it back
     s->forget();
     s->bad_reads = 0;
   }
