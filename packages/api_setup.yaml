@@ -13,10 +13,11 @@
 esphome:
   includes:
     - psk_setup.h
+  # always a list: ESPHome joins lists from several packages, but a single block here would replace theirs
   on_boot:
-    priority: -100   # web_server_base is initialised by now
-    then:
-      - lambda: 'geberit_aquaclean::register_psk_endpoint(id(aquaclean_web_server_base));'
+    - priority: -100   # web_server_base is initialised by now
+      then:
+        - lambda: 'geberit_aquaclean::register_psk_endpoint(id(aquaclean_web_server_base));'
 
 packages:
   api: !include api.yaml

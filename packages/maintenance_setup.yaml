@@ -13,7 +13,8 @@
 esphome:
   includes:
     - maint_setup.h
+  # always a list: ESPHome joins lists from several packages, but a single block here would replace theirs
   on_boot:
-    priority: -100   # web_server_base is initialised by now
-    then:
-      - lambda: 'geberit_aquaclean::register_maintenance_endpoint();'
+    - priority: -100   # web_server_base is initialised by now
+      then:
+        - lambda: 'geberit_aquaclean::register_maintenance_endpoint();'

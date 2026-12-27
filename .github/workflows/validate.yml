@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python3 tools/check_lang_keys.py
+      - run: python3 tools/check_package_triggers.py
 
   yamllint:
     name: Lint translation YAML
