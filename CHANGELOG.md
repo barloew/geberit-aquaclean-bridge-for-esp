@@ -19,6 +19,15 @@ to it next to `nodered/`, which stays the source and always matches the current 
 describes how to update the library copy, and `nodered/tools/generate.py` warns when `flow.json` nears the
 library's size limit.
 
+## v1.38.1 — unreleased
+
+- **Web installer, MQTT firmware: the bridge connects to the MQTT broker again.** The v1.38.0 image stored the broker but
+never connected to it, on all four boards. Updating over the air is enough; the settings that were entered are kept. Own
+YAML builds and the native API route were not affected.
+- **AtomS3R with firmware from the web installer:** the display lights up. Its backlight was never switched on.
+- **User profiles 4–6 load again.** The bridge forgot the settings of the profiles it keeps itself at every connection to
+the toilet, while still showing them. *Activate profile* and the recognition of a user then loaded nothing.
+
 ## v1.38.0 — 2026-11-26
 
 - **Web installer: enable physical maintenance without an own YAML build.** Physical maintenance (descaling,
