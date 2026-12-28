@@ -274,7 +274,9 @@ void AquaCleanHub::reset_session_() {
   this->app_tx_.clear();
   this->app_owner_until_ = 0;
   if (this->connected_sensor_ != nullptr) this->connected_sensor_->publish_state(false);
-  if (this->uptime_sensor_ != nullptr) this->uptime_sensor_->publish_state("");  // not connected: unknown
+  // Not connected: unknown. Once, not at every failed attempt: over MQTT Home Assistant logs each empty time
+  if (this->uptime_sensor_ != nullptr && (!this->uptime_sensor_->has_state() || !this->uptime_sensor_->state.empty()))
+    this->uptime_sensor_->publish_state("");
   this->uptime_published_ = false;
   if (had_session) {
     this->reconnects_++;
