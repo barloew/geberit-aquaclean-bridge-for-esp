@@ -27,6 +27,9 @@ attempt, and Home Assistant wrote a warning for each one. It now sends it once.
 - **Node-RED flow: buttons work and text sensors arrive under their own name (#19).** The flow now reads the abbreviated
 keys of ESPHome's discovery messages, and knows that text sensors are published under `sensor/`. Import the new flow; the
 bridge needs no update for it.
+- **Wi-Fi roaming is off** in the web-installer firmware and in the example for ESPHome YAML: the bridge stays in one place,
+and looking for a better access point takes radio time from Bluetooth. An own YAML keeps its setting; to switch it off
+there, add `post_connect_roaming: false` under `wifi:`.
 - **AtomS3R with firmware from the web installer:** the display lights up. Its backlight was never switched on.
 - **User profiles 4–6 load again.** The bridge forgot the settings of the profiles it keeps itself at every connection to
 the toilet, while still showing them. *Activate profile* and the recognition of a user then loaded nothing.

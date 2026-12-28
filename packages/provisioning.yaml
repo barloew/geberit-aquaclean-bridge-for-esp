@@ -2,6 +2,8 @@
 # hotspot "AquaClean Setup" (captive portal) when no Wi-Fi is known or reachable. Works with both routes.
 
 wifi:
+  # The bridge stays in one place. Looking for a better access point takes radio time from Bluetooth.
+  post_connect_roaming: false
   ap:
     ssid: AquaClean Setup
 
