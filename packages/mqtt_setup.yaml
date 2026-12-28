@@ -50,6 +50,12 @@ esphome:
   on_boot:
     - priority: -100
       then:
+        # show the stored settings on the web page; these fields have no update interval of their own
+        - component.update: aquaclean_mqtt_broker_text
+        - component.update: aquaclean_mqtt_port_number
+        - component.update: aquaclean_mqtt_user_text
+        - component.update: aquaclean_mqtt_password_text
+        - component.update: aquaclean_mqtt_topic_prefix_text
         - lambda: |-
             const std::string &broker = id(aquaclean_mqtt_broker);
             if (broker.empty()) {

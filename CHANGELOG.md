@@ -24,6 +24,8 @@ library's size limit.
 - **Web installer, MQTT firmware: the bridge connects to the MQTT broker again.** The v1.38.0 image stored the broker but
 never connected to it, on all four boards. Updating over the air is enough; the settings that were entered are kept. Own
 YAML builds and the native API route were not affected.
+- **Web installer, MQTT firmware: the MQTT settings stay visible.** The web page showed the broker, port, user, password and
+topic prefix as empty after every start, although they were stored.
 - **Apple Home stays off when there is too little memory for it.** MQTT and Apple Home together don't fit on a board without
 PSRAM (AtomS3 Lite, T-Dongle-S3): the bridge ran out of memory and kept restarting. It now checks before it starts Apple
 Home; with too little memory it says so in the log and turns the *Apple Home* switch back. Use a board with PSRAM for both,
