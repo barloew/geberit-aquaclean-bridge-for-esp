@@ -29,12 +29,15 @@ if (msg.topic.startsWith(`${D}/`) && msg.topic.endsWith("/config")) {
     if (parts.length !== 5 || raw === "") return null;
     let cfg;
     try { cfg = JSON.parse(raw); } catch (err) { return null; }
-    const st = cfg.state_topic || cfg["~"] || cfg.command_topic || "";
+    // ESPHome abbreviates the keys of its discovery messages; the full names are possible too
+    const get = (short, long) => cfg[short] !== undefined ? cfg[short] : cfg[long];
+    const st = get("stat_t", "state_topic") || get("cmd_t", "command_topic") || "";
     if (!String(st).startsWith(`${P}/`)) return null;
+    const dev = get("dev", "device");
     const base = `${P}/${parts[1]}/${parts[3]}`;
     LEARN.disc[base] = {
-        name: cfg.name, options: cfg.options, min: cfg.min, max: cfg.max, step: cfg.step,
-        unit: cfg.unit_of_measurement, device: cfg.device && cfg.device.name
+        name: cfg.name, options: get("ops", "options"), min: cfg.min, max: cfg.max, step: cfg.step,
+        unit: get("unit_of_meas", "unit_of_measurement"), device: dev && dev.name
     };
     const key = keyOf(parts[1], parts[3]);
     if (key) LEARN.byKey[key] = base;
@@ -52,10 +55,11 @@ const key = keyOf(component, objectId);
 const e = key ? T.e[key] : null;
 const disc = LEARN.disc[base] || {};
 if (key) LEARN.byKey[key] = base;
+const kind = e ? e.p : component;  // a text sensor arrives under "sensor" as well
 
 let value = raw, label, index, json = null;
 try { if (raw.startsWith("{")) json = JSON.parse(raw); } catch (err) { json = null; }
-switch (component) {
+switch (kind) {
     case "binary_sensor":
     case "switch":
         value = raw === "ON" ? true : raw === "OFF" ? false : null;
@@ -67,6 +71,8 @@ switch (component) {
     case "number": {
         const n = parseFloat(raw);
         value = Number.isFinite(n) ? n : null;
+        // not in the tables yet: text (a text sensor of a newer firmware) stays text
+        if (!e && raw !== "" && !/^nan$/i.test(raw) && !Number.isFinite(Number(raw))) value = raw;
         if (value !== null && e && e.ts) value = value * 1000;  // timestamp in seconds -> ms (JavaScript time)
         break;
     }
@@ -87,10 +93,10 @@ if (e && e.o && typeof value === "string") {  // selections and status texts -> 
         label = (optionList(hit.group, uiLang()) || [])[index] || value;
         value = index;
     }
-} else if (component === "select") {
+} else if (kind === "select") {
     label = value;  // e.g. the time zone: no fixed list, the text itself
 }
-if (component === "event" && e) {
+if (kind === "event" && e) {
     const btn = String(value).replace(/_long$/, "");
     const lang = T.buttons[uiLang()] ? uiLang() : (T.fallback[uiLang()] || "en");
     const b = T.buttons[lang];
@@ -104,16 +110,16 @@ if (label !== undefined) S.label[id] = label;
 S.updated[id] = Date.now();
 if (S.online === null) S.online = true;  // states arrive: the bridge is there
 save(); status();
-if (C.onlyChanges && !changed && component !== "event") return null;
+if (C.onlyChanges && !changed && kind !== "event") return null;
 
 const out = {
     topic: id,
     payload: value,
     aquaclean: {
-        key: id, known: !!e, group: e ? e.g : null, kind: component,
+        key: id, known: !!e, group: e ? e.g : null, kind,
         name: disc.name || null, label, unit: disc.unit || (e && e.u) || null,
         mqtt: msg.topic, raw
     }
 };
-if (component === "event") return [out, out, null];
+if (kind === "event") return [out, out, null];
 return [out, null, ALARMS.includes(id) ? out : null];

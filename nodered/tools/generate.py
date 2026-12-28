@@ -90,6 +90,11 @@ def object_id(name: str) -> str:
     return "".join(out)
 
 
+def mqtt_component(platform: str) -> str:
+    """The component in the topic: ESPHome publishes a text sensor as "sensor", every other one under its own name."""
+    return "sensor" if platform == "text_sensor" else platform
+
+
 def fnv36(s: str) -> str:
     h = 0x811C9DC5
     for ch in s.encode("ascii"):
@@ -158,7 +163,7 @@ def build(g):
         tr = mqtt_lang(g, code)
         by_topic: dict[str, list] = {}
         for e in g.ENTITIES:
-            t = f"{PLATFORM[e.domain]}/{object_id(g._entity_name(tr, e, True, mqtt=True))}"
+            t = f"{mqtt_component(PLATFORM[e.domain])}/{object_id(g._entity_name(tr, e, True, mqtt=True))}"
             by_topic.setdefault(t, []).append(e)
         for key, comp, _sub, _fixed in SETUP:
             by_topic.setdefault(f"{comp}/{object_id(setup_names(code)[key])}", []).append(key)

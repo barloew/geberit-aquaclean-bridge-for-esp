@@ -32,6 +32,9 @@ memory it says so in the log and turns the *Apple Home* switch back. Use the nat
 advice to use a board with PSRAM for both was wrong: Apple Home uses the internal memory.
 - **Home Assistant over MQTT:** while the toilet was not connected, the bridge sent an empty *Connected since* at every
 attempt, and Home Assistant wrote a warning for each one. It now sends it once.
+- **Node-RED flow: buttons work and text sensors arrive under their own name (#19).** The flow now reads the abbreviated
+keys of ESPHome's discovery messages, and knows that text sensors are published under `sensor/`. Import the new flow; the
+bridge needs no update for it.
 - **AtomS3R with firmware from the web installer:** the display lights up. Its backlight was never switched on.
 - **User profiles 4–6 load again.** The bridge forgot the settings of the profiles it keeps itself at every connection to
 the toilet, while still showing them. *Activate profile* and the recognition of a user then loaded nothing.

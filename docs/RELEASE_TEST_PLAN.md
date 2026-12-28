@@ -14,7 +14,7 @@ After that, three parts, in this order:
 
 | Part | Content | Firmware release |
 |---|---|---|
-| **A** | Node-RED flow: buttons and text sensors | no; first, because it stands on its own |
+| **A** | Node-RED flow: buttons and text sensors | done ahead of the rest, in v1.39.0; tests 4.A still to be run on a real bridge |
 | **B** | Component works with ESPHome 2027.1 (#7) | together with C |
 | **C** | Separate devices over MQTT (#6) | together with B |
 
@@ -23,7 +23,6 @@ B and C go out as **one** release: both raise the minimum ESPHome version, and #
 Accepted consequences of waiting:
 
 - Own YAML builds need ESPHome 2026.10.x until the release (#7); the web-installer firmware is not affected.
-- Buttons and text sensors in the Node-RED flow stay broken until part A.
 - Errors in ESPHome 2027.1 that affect the bridge are found after its release, not during the beta.
 
 The only reason to start earlier: ESPHome 2026.10.x can no longer be installed, or has a security problem that affects

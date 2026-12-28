@@ -74,6 +74,18 @@ jobs:
           echo "Checking ${#FILES[@]} files"
           clang-format --dry-run --Werror "${FILES[@]}"
 
+  nodered-flow:
+    name: Node-RED flow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test nodered/test/*.test.js
+
   esphome-config:
     name: esphome config
     runs-on: ubuntu-latest
