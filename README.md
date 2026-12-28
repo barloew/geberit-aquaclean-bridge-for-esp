@@ -121,7 +121,7 @@ The bridge needs an ESP32-S3 with **at least 8 MB flash**, dedicated to the brid
 | Board | Package | Status |
 |---|---|---|
 | M5Stack AtomS3 Lite | `board-atoms3-lite.yaml` | Recommended, validated on hardware |
-| LilyGo T-Dongle-S3 | `board-lilygo-tdongle-s3.yaml` | Validated on hardware. 16 MB flash, no PSRAM; MQTT + HomeKit at once is tight here (see [Apple Home](#user-content-open-apple-home-homekit-optional "The bridge as an Apple Home accessory with Siri, alongside a route or stand-alone.")). |
+| LilyGo T-Dongle-S3 | `board-lilygo-tdongle-s3.yaml` | Validated on hardware. 16 MB flash, no PSRAM; MQTT and Apple Home don't fit together on it (see [Apple Home](#user-content-open-apple-home-homekit-optional "The bridge as an Apple Home accessory with Siri, alongside a route or stand-alone.")). |
 | M5Stack AtomS3R | `board-atoms3r.yaml` | Builds, not yet tested on hardware. Has PSRAM. |
 | Seeed XIAO ESP32S3 (also Plus) | `board-xiao-esp32s3.yaml` | Builds, not yet tested on hardware. Connect the included U.FL antenna. |
 
@@ -604,7 +604,7 @@ At most 4 Apple devices can have the accessory open at the same time; see [Conne
 <details>
 <summary>Memory cost</summary>
 
-**Cost:** about 130 KB more flash and 4 KB static RAM, plus the HomeKit tasks and sessions at runtime. On the AtomS3 Lite with the native API route, about 95 KB of RAM stays free, and at least 55 KB at the busiest moment. On a board without PSRAM, running MQTT and HomeKit at the same time is tight: during Apple Home pairing the lowest free heap measured about 5 KB — it works, but for heavy simultaneous use prefer a board with PSRAM, such as the AtomS3R. Every web-installer image carries HomeKit; until you turn on the Apple Home switch it uses the flash but none of the runtime RAM.
+**Cost:** about 130 KB more flash and 4 KB static RAM, plus the HomeKit tasks and sessions at runtime. On the AtomS3 Lite with the native API route, about 95 KB of RAM stays free, and at least 55 KB at the busiest moment. **MQTT and Apple Home together need a board with PSRAM**, such as the AtomS3R or the XIAO ESP32S3. On an AtomS3 Lite or a T-Dongle-S3 with MQTT, too little memory is left: the bridge then leaves Apple Home off, says so in the log and turns the switch back. Every web-installer image carries HomeKit; until you turn on the Apple Home switch it uses the flash but none of the runtime RAM.
 
 </details>
 

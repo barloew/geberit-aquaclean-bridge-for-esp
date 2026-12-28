@@ -293,5 +293,6 @@
  "Already enabled on this bridge. It is permanent; to turn it off again, factory-reset the bridge (see the README).": "Já ativado nesta bridge. É permanente; faça uma reposição de fábrica para o desativar (consulte o README).",
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Depois de ativado, mantenha premida a tecla de manutenção do comando da sanita para mostrar realmente as funções; voltam a ocultar-se após 60 minutos, com o interruptor Manutenção física ou ao reiniciar.",
  "already set; factory-reset to change": "já definido; reposição de fábrica para alterar",
- "missing confirmation": "falta confirmação"
+ "missing confirmation": "falta confirmação",
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit não iniciado: %u bytes de memória livres, são necessários pelo menos %u. Com MQTT, o Apple Home precisa de uma placa com PSRAM"
 }

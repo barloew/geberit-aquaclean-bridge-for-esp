@@ -293,5 +293,6 @@
  "Already enabled on this bridge. It is permanent; to turn it off again, factory-reset the bridge (see the README).": "이 bridge에서 이미 활성화됨. 영구적입니다. 다시 끄려면 공장 초기화를 수행하세요(README 참조).",
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "활성화한 후, 기능을 실제로 표시하려면 변기 리모컨의 유지보수 키를 길게 누르세요. 60분 후, '물리적 유지보수' 스위치로 또는 재시작 시 다시 숨겨집니다.",
  "already set; factory-reset to change": "이미 설정됨; 변경하려면 공장 초기화",
- "missing confirmation": "확인 누락"
+ "missing confirmation": "확인 누락",
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit이 시작되지 않음: 여유 메모리 %u바이트, 최소 %u 필요. MQTT와 함께 Apple Home을 사용하려면 PSRAM이 있는 보드가 필요함"
 }

@@ -417,6 +417,7 @@ class AquaCleanHub : public Component, public ble_client::BLEClientNode {
  protected:
 #ifdef USE_AQUACLEAN_HOMEKIT
   void homekit_start_();
+  bool homekit_memory_ok_(uint32_t now);  // false: not yet, or refused and switched off
   void homekit_loop_(uint32_t now);
   void homekit_dump_config_();
   bool homekit_notify_qr_(bool show);

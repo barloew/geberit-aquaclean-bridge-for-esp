@@ -24,6 +24,10 @@ library's size limit.
 - **Web installer, MQTT firmware: the bridge connects to the MQTT broker again.** The v1.38.0 image stored the broker but
 never connected to it, on all four boards. Updating over the air is enough; the settings that were entered are kept. Own
 YAML builds and the native API route were not affected.
+- **Apple Home stays off when there is too little memory for it.** MQTT and Apple Home together don't fit on a board without
+PSRAM (AtomS3 Lite, T-Dongle-S3): the bridge ran out of memory and kept restarting. It now checks before it starts Apple
+Home; with too little memory it says so in the log and turns the *Apple Home* switch back. Use a board with PSRAM for both,
+or the native API route.
 - **AtomS3R with firmware from the web installer:** the display lights up. Its backlight was never switched on.
 - **User profiles 4–6 load again.** The bridge forgot the settings of the profiles it keeps itself at every connection to
 the toilet, while still showing them. *Activate profile* and the recognition of a user then loaded nothing.

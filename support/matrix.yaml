@@ -122,8 +122,8 @@ routes_status:
   native_api: { status: validated, validation: sela-hw }   # ESPHome native API — hardware-validated
   mqtt: { status: validated, validation: sela-hw-mqtt }       # hardware-validated (AtomS3 Lite + LilyGo)
   # Every image carries HomeKit; users enable it at runtime (homekit: runtime_toggle -> Apple Home switch).
-  # Validated stand-alone and alongside both routes. Caveat: MQTT + HomeKit at once on a PSRAM-less board
-  # runs the heap to ~5 KB (see sela-hw-hk-toggle and the lilygo board note). Prefer PSRAM for heavy use.
+  # Validated stand-alone and alongside the native API. MQTT + HomeKit at once needs PSRAM: without it the heap ran
+  # down to 0.5 KB on a T-Dongle-S3 (2026-12-28) and the bridge kept restarting. Since v1.38.1 HomeKit stays off then.
   homekit: { status: validated, validation: sela-hw }       # hardware-validated
 
 # Hardware boards the firmware targets.
@@ -132,7 +132,7 @@ boards:
   m5stack-atoms3r: { status: builds, note: "builds, not yet tested on hardware. Has PSRAM — the board to prefer for MQTT + HomeKit at the same time." }
   xiao-esp32s3: { status: builds, note: "builds (also Plus), not yet tested on hardware" }
   esp32-s3-generic: { status: builds, note: "any ESP32-S3 with >=8 MB flash; builds, not yet tested on hardware" }
-  lilygo-t-dongle-s3: { status: validated, validation: sela-hw-lilygo, note: "ESP32-S3, 16 MB flash, no PSRAM. Hardware-validated on a Sela. The T-Dongle-S3-Plus (8 MB PSRAM) needs a psram: block. HomeKit runs here too, but MQTT + HomeKit at the same time is tight on a board without PSRAM (lowest free heap ~5 KB during Apple Home pairing, log c67782f9) — it works, yet for heavy simultaneous use prefer a board with PSRAM (e.g. AtomS3R)." }
+  lilygo-t-dongle-s3: { status: validated, validation: sela-hw-lilygo, note: "ESP32-S3, 16 MB flash, no PSRAM. Hardware-validated on a Sela. The T-Dongle-S3-Plus (8 MB PSRAM) needs a psram: block. HomeKit runs here with the native API; together with MQTT it needs a board with PSRAM (e.g. AtomS3R), and since v1.38.1 the bridge leaves HomeKit off then." }
 
 # Evidence records. A `validated` status must reference one of these.
 validations:

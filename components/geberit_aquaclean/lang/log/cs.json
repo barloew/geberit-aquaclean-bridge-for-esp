@@ -293,5 +293,6 @@
  "Already enabled on this bridge. It is permanent; to turn it off again, factory-reset the bridge (see the README).": "V tomto bridge již zapnuto. Je to trvalé; pro vypnutí proveďte obnovení továrního nastavení (viz README).",
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Po zapnutí podržte tlačítko údržby na dálkovém ovladači toalety, aby se funkce skutečně zobrazily; znovu se skryjí po 60 minutách, přepínačem Fyzická údržba nebo při restartu.",
  "already set; factory-reset to change": "již nastaveno; obnovení továrního nastavení pro změnu",
- "missing confirmation": "chybí potvrzení"
+ "missing confirmation": "chybí potvrzení",
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit nespuštěn: volná paměť %u bajtů, je potřeba nejméně %u. Spolu s MQTT vyžaduje Apple Home desku s PSRAM"
 }

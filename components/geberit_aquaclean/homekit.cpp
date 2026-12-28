@@ -401,6 +401,34 @@ void AquaCleanHub::homekit_dump_config_() {
                 (unsigned)esp_get_free_heap_size(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
 }
 
+// HomeKit takes about 33 KB when it starts and a few more with Apple Home connected. Next to MQTT a board without
+// PSRAM has about 45 KB left, and running out makes the ESP restart over and over. So: only start with enough left
+// for the web page, MQTT and Bluetooth. Measured on boards without PSRAM: native API about 95 KB, MQTT about 45 KB.
+static const uint32_t HK_MIN_FREE = 64 * 1024;
+#ifdef USE_MQTT
+// Shortly after the start MQTT and the toilet do not use their memory yet: wait, unless there is plenty (PSRAM)
+static const uint32_t HK_PLENTY_FREE = 160 * 1024;
+static const uint32_t HK_SETTLED_MS = 60000;
+#endif
+
+bool AquaCleanHub::homekit_memory_ok_(uint32_t now) {
+  const uint32_t free = esp_get_free_heap_size();
+#ifdef USE_MQTT
+  if (free < HK_PLENTY_FREE && now < HK_SETTLED_MS) return false;
+#endif
+  if (free >= HK_MIN_FREE) return true;
+  this->hk_runtime_enabled_ = false;
+  ESP_LOGW(
+      TAG,
+      LT("HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a "
+         "board with PSRAM"),
+      (unsigned)free, (unsigned)HK_MIN_FREE);
+  for (auto *sw : this->switches_) {
+    if (sw->action() == SW_HOMEKIT) sw->turn_off();  // shows that it is not running
+  }
+  return false;
+}
+
 void AquaCleanHub::homekit_loop_(uint32_t now) {
   if (this->hk_reset_due_ && this->hk_started_ && hap_reset_pairings() == HAP_SUCCESS) {
     this->hk_reset_due_ = false;
@@ -416,7 +444,8 @@ void AquaCleanHub::homekit_loop_(uint32_t now) {
   if (!this->hk_started_) {
     // after the stored feature set decided which entities exist, and with a network; only when enabled
     // (always-on builds set this at codegen, the runtime-toggle build from the HomeKit switch)
-    if (this->hk_runtime_enabled_ && now > 5000 && network::is_connected()) this->homekit_start_();
+    if (this->hk_runtime_enabled_ && now > 5000 && network::is_connected() && this->homekit_memory_ok_(now))
+      this->homekit_start_();
     return;
   }
   if (this->hk_layout_due_ && this->hk_started_ && hap_update_config_number() == HAP_SUCCESS) {
