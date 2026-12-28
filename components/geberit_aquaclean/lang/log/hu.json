@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Engedélyezés után tartsa lenyomva a WC távirányítójának karbantartás gombját a funkciók tényleges megjelenítéséhez; 60 perc után, a Fizikai karbantartás kapcsolóval vagy újraindításkor ismét elrejtőznek.",
  "already set; factory-reset to change": "már beállítva; gyári visszaállítás a módosításhoz",
  "missing confirmation": "hiányzó megerősítés",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "A HomeKit nem indult el: %u bájt szabad memória, legalább %u szükséges. MQTT mellett az Apple Home PSRAM-mal ellátott kártyát igényel"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "A HomeKit nem indult el: %u bájt szabad memória, legalább %u szükséges. MQTT mellett általában túl kevés marad; a natív API-val elegendő van"
 }

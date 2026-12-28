@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Når det er aktiveret, skal du holde vedligeholdelsestasten på toilettets fjernbetjening nede for faktisk at vise funktionerne; de skjules igen efter 60 minutter, med kontakten Fysisk vedligeholdelse eller ved genstart.",
  "already set; factory-reset to change": "allerede sat; fabriksnulstil for at ændre",
  "missing confirmation": "manglende bekræftelse",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit ikke startet: %u bytes hukommelse ledig, mindst %u nødvendige. Sammen med MQTT kræver Apple Home et kort med PSRAM"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "HomeKit ikke startet: %u bytes hukommelse ledig, mindst %u nødvendige. Ved siden af MQTT er der som regel for lidt tilbage; med native API er der nok"
 }

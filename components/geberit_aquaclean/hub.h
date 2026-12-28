@@ -429,6 +429,8 @@ class AquaCleanHub : public Component, public ble_client::BLEClientNode {
   ESPPreferenceObject hk_reset_pref_;
   bool hk_started_{false};
   bool hk_runtime_enabled_{false};  // gates homekit_start_(); set by codegen or the SW_HOMEKIT switch
+  uint32_t hk_low_since_{0};        // too little memory for HomeKit since then; 0 = not low
+  uint32_t hk_low_seen_{0};
   const char *hk_names_[4]{};
   text_sensor::TextSensor *hk_code_sensor_{nullptr};
   binary_sensor::BinarySensor *hk_flags_[3]{};

@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Pēc iespējošanas turiet nospiestu tualetes pults apkopes taustiņu, lai funkcijas patiešām parādītos; tās atkal paslēpjas pēc 60 minūtēm, ar slēdzi Fiziskā apkope vai restartējot.",
  "already set; factory-reset to change": "jau iestatīts; mainiet ar rūpnīcas iestatījumu atjaunošanu",
  "missing confirmation": "trūkst apstiprinājuma",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit nav startēts: brīva atmiņa %u baiti, nepieciešami vismaz %u. Kopā ar MQTT Apple Home vajag plati ar PSRAM"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "HomeKit nav startēts: brīva atmiņa %u baiti, nepieciešami vismaz %u. Līdzās MQTT tās parasti paliek par maz; ar vietējo API tās pietiek"
 }

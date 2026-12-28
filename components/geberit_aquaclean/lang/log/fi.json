@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Kun se on käytössä, pidä wc:n kaukosäätimen huoltopainiketta painettuna näyttääksesi toiminnot oikeasti; ne piiloutuvat taas 60 minuutin jälkeen, Fyysinen huolto -kytkimellä tai uudelleenkäynnistyksessä.",
  "already set; factory-reset to change": "jo asetettu; tehdasasetusten palautus muuttaaksesi",
  "missing confirmation": "vahvistus puuttuu",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKitiä ei käynnistetty: vapaata muistia %u tavua, tarvitaan vähintään %u. MQTT:n kanssa Apple Home vaatii kortin, jossa on PSRAM"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "HomeKitiä ei käynnistetty: vapaata muistia %u tavua, tarvitaan vähintään %u. MQTT:n rinnalla sitä jää yleensä liian vähän; natiivilla API:lla sitä on riittävästi"
 }

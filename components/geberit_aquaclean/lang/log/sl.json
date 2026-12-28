@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "Po omogočitvi držite tipko za vzdrževanje na daljinskem upravljalniku stranišča, da se funkcije dejansko prikažejo; znova se skrijejo po 60 minutah, s stikalom Fizično vzdrževanje ali ob ponovnem zagonu.",
  "already set; factory-reset to change": "že nastavljeno; za spremembo ponastavite na tovarniške nastavitve",
  "missing confirmation": "manjka potrditev",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit ni zagnan: prosti pomnilnik %u bajtov, potrebnih je vsaj %u. Skupaj z MQTT Apple Home potrebuje ploščo s PSRAM"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "HomeKit ni zagnan: prosti pomnilnik %u bajtov, potrebnih je vsaj %u. Ob MQTT ga običajno ostane premalo; z domačim API-jem ga je dovolj"
 }

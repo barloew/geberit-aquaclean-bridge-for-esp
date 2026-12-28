@@ -55,10 +55,10 @@ Branch **main**
 | Board | Status | Note |
 |---|---|---|
 | m5stack-atoms3-lite | `validated` | recommended; reference board |
-| m5stack-atoms3r | `builds` | builds, not yet tested on hardware. Has PSRAM — the board to prefer for MQTT + HomeKit at the same time. |
+| m5stack-atoms3r | `builds` | builds, not yet tested on hardware. Has PSRAM, but MQTT + HomeKit still need the internal memory. |
 | xiao-esp32s3 | `builds` | builds (also Plus), not yet tested on hardware |
 | esp32-s3-generic | `builds` | any ESP32-S3 with >=8 MB flash; builds, not yet tested on hardware |
-| lilygo-t-dongle-s3 | `validated` | ESP32-S3, 16 MB flash, no PSRAM. Hardware-validated on a Sela. The T-Dongle-S3-Plus (8 MB PSRAM) needs a psram: block. HomeKit runs here with the native API; together with MQTT it needs a board with PSRAM (e.g. AtomS3R), and since v1.38.1 the bridge leaves HomeKit off then. |
+| lilygo-t-dongle-s3 | `validated` | ESP32-S3, 16 MB flash, no PSRAM. Hardware-validated on a Sela. The T-Dongle-S3-Plus (8 MB PSRAM) needs a psram: block. HomeKit runs here with the native API; together with MQTT too little memory is left, and since v1.38.1 the bridge leaves HomeKit off then. |
 
 ## AquaClean device firmware seen
 

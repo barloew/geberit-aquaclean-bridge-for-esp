@@ -294,5 +294,5 @@
  "Once enabled, hold the maintenance key on the toilet's remote to actually show the functions; they hide again after 60 minutes, the Physical maintenance switch, or a restart.": "După activare, țineți apăsată tasta de întreținere de pe telecomanda toaletei pentru a afișa efectiv funcțiile; se ascund din nou după 60 de minute, cu comutatorul Întreținere fizică sau la repornire.",
  "already set; factory-reset to change": "deja setat; resetare la setările din fabrică pentru a schimba",
  "missing confirmation": "lipsește confirmarea",
- "HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a board with PSRAM": "HomeKit nu a pornit: memorie liberă %u octeți, sunt necesari cel puțin %u. Împreună cu MQTT, Apple Home are nevoie de o placă cu PSRAM"
+ "HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little left; with the native API route there is enough": "HomeKit nu a pornit: memorie liberă %u octeți, sunt necesari cel puțin %u. Alături de MQTT rămâne de obicei prea puțină; cu API-ul nativ este suficientă"
 }

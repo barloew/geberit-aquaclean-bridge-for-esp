@@ -401,27 +401,33 @@ void AquaCleanHub::homekit_dump_config_() {
                 (unsigned)esp_get_free_heap_size(), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
 }
 
-// HomeKit takes about 33 KB when it starts and a few more with Apple Home connected. Next to MQTT a board without
-// PSRAM has about 45 KB left, and running out makes the ESP restart over and over. So: only start with enough left
-// for the web page, MQTT and Bluetooth. Measured on boards without PSRAM: native API about 95 KB, MQTT about 45 KB.
+// HomeKit takes about 33 KB when it starts and a few more with Apple Home connected. Next to MQTT about 45 KB is left,
+// and running out makes the ESP restart over and over. So: only start with enough left for the web page, MQTT and
+// Bluetooth. Measured: native API about 80-95 KB, MQTT about 45 KB. Internal memory only: ESPHome leaves PSRAM out of
+// malloc(), so HomeKit never gets its memory there, while esp_get_free_heap_size() does count it.
 static const uint32_t HK_MIN_FREE = 64 * 1024;
+static const uint32_t HK_LOW_MS = 5000;
 #ifdef USE_MQTT
-// Shortly after the start MQTT and the toilet do not use their memory yet: wait, unless there is plenty (PSRAM)
-static const uint32_t HK_PLENTY_FREE = 160 * 1024;
+// Shortly after the start MQTT and the toilet do not use their memory yet: wait
 static const uint32_t HK_SETTLED_MS = 60000;
 #endif
 
 bool AquaCleanHub::homekit_memory_ok_(uint32_t now) {
-  const uint32_t free = esp_get_free_heap_size();
+  const uint32_t free = heap_caps_get_free_size(MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL);
 #ifdef USE_MQTT
-  if (free < HK_PLENTY_FREE && now < HK_SETTLED_MS) return false;
+  if (now < HK_SETTLED_MS) return false;
 #endif
   if (free >= HK_MIN_FREE) return true;
+  // Opening the web page takes memory for a fraction of a second: only give up when it stays low
+  if (this->hk_low_since_ == 0 || now - this->hk_low_seen_ > 1000) this->hk_low_since_ = now;
+  this->hk_low_seen_ = now;
+  if (now - this->hk_low_since_ < HK_LOW_MS) return false;
+  this->hk_low_since_ = 0;
   this->hk_runtime_enabled_ = false;
   ESP_LOGW(
       TAG,
-      LT("HomeKit not started: %u bytes of memory free, at least %u needed. Together with MQTT, Apple Home needs a "
-         "board with PSRAM"),
+      LT("HomeKit not started: %u bytes of memory free, at least %u needed. Next to MQTT there is usually too little "
+         "left; with the native API route there is enough"),
       (unsigned)free, (unsigned)HK_MIN_FREE);
   for (auto *sw : this->switches_) {
     if (sw->action() == SW_HOMEKIT) sw->turn_off();  // shows that it is not running
