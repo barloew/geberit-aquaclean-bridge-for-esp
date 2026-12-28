@@ -11,15 +11,7 @@ Then set `sub_device_topics: true` in `packages/mqtt.yaml` and rebuild the web-i
 the device split too, with no ESPHome needed on the user's side. Until then the bridge builds with ESPHome 2026.10.x
 only (#7).
 
-## Node-RED flow on the Flow Library — 2026-12-02
-
-- **The Node-RED flow is on the [Node-RED Flow Library](https://flows.nodered.org/flow/7e5baadba36d98c6fc8e045f7f1bd38c)**
-(category Home Automation), so Node-RED users can find it there and copy it straight into *Import*. The README links
-to it next to `nodered/`, which stays the source and always matches the current firmware. `docs/MAINTAINERS.md`
-describes how to update the library copy, and `nodered/tools/generate.py` warns when `flow.json` nears the
-library's size limit.
-
-## v1.38.1 — unreleased
+## v1.38.1 — 2026-12-28
 
 - **Web installer, MQTT firmware: the bridge connects to the MQTT broker again.** The v1.38.0 image stored the broker but
 never connected to it, on all four boards. Updating over the air is enough; the settings that were entered are kept. Own
@@ -38,6 +30,14 @@ bridge needs no update for it.
 - **AtomS3R with firmware from the web installer:** the display lights up. Its backlight was never switched on.
 - **User profiles 4–6 load again.** The bridge forgot the settings of the profiles it keeps itself at every connection to
 the toilet, while still showing them. *Activate profile* and the recognition of a user then loaded nothing.
+
+## Node-RED flow on the Flow Library — 2026-12-02
+
+- **The Node-RED flow is on the [Node-RED Flow Library](https://flows.nodered.org/flow/7e5baadba36d98c6fc8e045f7f1bd38c)**
+(category Home Automation), so Node-RED users can find it there and copy it straight into *Import*. The README links
+to it next to `nodered/`, which stays the source and always matches the current firmware. `docs/MAINTAINERS.md`
+describes how to update the library copy, and `nodered/tools/generate.py` warns when `flow.json` nears the
+library's size limit.
 
 ## v1.38.0 — 2026-11-26
 
